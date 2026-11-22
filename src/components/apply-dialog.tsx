@@ -16,7 +16,7 @@ export function ApplyDialog({ children }: { children: ReactNode }) {
         </DialogTitle>
         <DialogDescription asChild>
           <div className="space-y-3 text-[15px] leading-relaxed text-[#1a1612]/80 sm:text-base">
-            <p>Заявку можно отправить только видеосообщением в Telegram.</p>
+            <p>Заявку желательно отправлять видеосообщением в Telegram.</p>
             <div className="space-y-1">
               <p>Расскажи в нем:</p>
               <p><span className="text-[#c4572e]">или</span>: какой проект хочешь запустить и что уже сделал(-а) для этого</p>
