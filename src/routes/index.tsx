@@ -45,7 +45,6 @@ const muralWords: MuralWord[] = [
   { text: "Together", x: 5, y: 64, kind: "script", color: "#c4572e", size: 2.4, rotate: -8, desktopOnly: true },
   { text: "ПАРТНЁРСТВО", x: 70, y: 16, kind: "caps", color: "#6f655a", size: 1.0, rotate: 0, desktopOnly: true },
   { text: "Бизнес", x: 78, y: 25, kind: "script", color: "#c4572e", size: 2.8, rotate: -5, desktopOnly: true },
-  { text: "КОММЬЮНИТИ", x: 68, y: 11, kind: "v", color: "#1a1612", size: 1.15, rotate: 0, desktopOnly: true },
   { text: "ЛЮБОВЬ", x: 84, y: 13, kind: "caps", color: "#6f655a", size: 1.0, rotate: 0, desktopOnly: true },
   { text: "КАРЬЕРА", x: 76, y: 38, kind: "caps", color: "#1a1612", size: 1.2, rotate: 0, desktopOnly: true },
   { text: "YEREVAN", x: 83, y: 48, kind: "caps", color: "#c4572e", size: 1.5, rotate: 0, desktopOnly: true },
