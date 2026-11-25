@@ -95,11 +95,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "IYSHA" },
       { property: "og:locale", content: "ru_RU" },
-      { property: "og:image", content: "https://iysha.am/og-image.jpg" },
+      { property: "og:image", content: "https://iysha.am/og-image-2.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://iysha.am/og-image.jpg" },
+      { name: "twitter:image", content: "https://iysha.am/og-image-2.jpg" },
     ],
     scripts: [
       {
