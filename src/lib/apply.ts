@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 // No prefilled text on purpose: the person has to decide what to send (a video message) on their own.
 export const APPLY_URL = "https://t.me/zarazakupidon";
 
-// Meetings are every Sunday at 13:00, Yerevan time (UTC+4, no daylight saving).
+// Meetings are every Sunday at 12:00, Yerevan time (UTC+4, no daylight saving).
 const MEETING_WEEKDAY = 0; // Sunday
-const MEETING_HOUR = 13;
+const MEETING_HOUR = 12;
 const YEREVAN_OFFSET_H = 4;
 // The very first meeting: until it has started, this date is shown, even if an earlier Sunday comes first.
 const FIRST_MEETING = Date.UTC(2026, 9, 25, MEETING_HOUR) - YEREVAN_OFFSET_H * 3600_000;
@@ -17,7 +17,7 @@ const TIME = `${MEETING_HOUR}:00`;
 
 export type NextMeeting = { date: string; weekday: string; time: string };
 
-/** The next Sunday 13:00 (Yerevan). From Sunday 13:00 on it already shows the following Sunday. */
+/** The next Sunday 12:00 (Yerevan). From Sunday 12:00 on it already shows the following Sunday. */
 export function getNextMeeting(now: Date = new Date()): NextMeeting {
   const shifted = new Date(now.getTime() + YEREVAN_OFFSET_H * 3600_000); // "Yerevan wall clock" in UTC getters
   const daysAhead = (MEETING_WEEKDAY - shifted.getUTCDay() + 7) % 7;

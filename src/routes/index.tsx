@@ -11,9 +11,9 @@ export const Route = createFileRoute("/")({
     ],
     meta: [
       { title: "Знакомства. Нетворкинг. Ереван. — IYSHA" },
-      { name: "description", content: "Живые знакомства для совместного предпринимательства. Встречи, из которых рождаются совместные проекты. Нетворкинг в Ереване: по воскресеньям в 13:00, бесплатно." },
+      { name: "description", content: "Живые знакомства для совместного предпринимательства. Встречи, из которых рождаются совместные проекты. Нетворкинг в Ереване: по воскресеньям в 12:00, бесплатно." },
       { property: "og:title", content: "Знакомства. Нетворкинг. Ереван. — IYSHA" },
-      { property: "og:description", content: "Живые знакомства для совместного предпринимательства. Встречи, из которых рождаются совместные проекты. Нетворкинг в Ереване: по воскресеньям в 13:00, бесплатно." },
+      { property: "og:description", content: "Живые знакомства для совместного предпринимательства. Встречи, из которых рождаются совместные проекты. Нетворкинг в Ереване: по воскресеньям в 12:00, бесплатно." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "yandex-verification", content: "a3591098d7eb6200" },
@@ -120,7 +120,7 @@ function Index() {
             Встречи, из которых рождаются
             <span className="block">совместные проекты</span>
           </span>
-          <span key={meeting.k} suppressHydrationWarning className="block font-semibold text-[#1a1612]">Ближайшая встреча {meeting.date}, 13:00<span className="max-md:hidden"> · </span><span className="max-md:block">бесплатно</span></span>
+          <span key={meeting.k} suppressHydrationWarning className="block font-semibold text-[#1a1612]">Ближайшая встреча {meeting.date}, {meeting.time}<span className="max-md:hidden"> · </span><span className="max-md:block">бесплатно</span></span>
         </p>
         <div className="mt-5 flex items-center justify-center gap-2 sm:mt-8 sm:flex-wrap sm:gap-3">
           <ApplyDialog>
