@@ -46,6 +46,31 @@ const desktopWords: Word[] = [
   { text: "Connect", x: 66, y: 58, kind: "script", color: "#c4572e", size: 2.2, rotate: -9, aboutOnly: true, fade: true },
 ];
 
+// Product page (text on the left, app screen on the right): sharp words only along the screen edges,
+// everything that passes behind the text or the phone is light.
+const productWords: Word[] = [
+  { text: "СООБЩЕСТВО", x: 1.4, y: 17, kind: "v", color: "#1a1612", size: 1.05, rotate: 0 },
+  { text: "ЦЕННОСТИ", x: 1.4, y: 52, kind: "v", color: "#6f655a", size: 1.0, rotate: 0 },
+  { text: "КОММЬЮНИТИ", x: 97.4, y: 22, kind: "v", color: "#1a1612", size: 1.05, rotate: 0 },
+  { text: "СМЫСЛЫ", x: 97.4, y: 62, kind: "v", color: "#6f655a", size: 1.0, rotate: 0 },
+  { text: "Бизнес", x: 78, y: 3, kind: "script", color: "#c4572e", size: 2.2, rotate: -5 },
+  { text: "Мечты", x: 1, y: 80, kind: "script", color: "#c4572e", size: 1.6, rotate: -8 },
+  { text: "ЭНЕРГИЯ", x: 22, y: 9, kind: "caps", color: "#6f655a", size: 1.1, rotate: -8, fade: true },
+  { text: "ЛЮДИ", x: 8, y: 14, kind: "caps", color: "#1a1612", size: 1.6, rotate: 0, fade: true },
+  { text: "ПАРТНЁРСТВО", x: 12, y: 44, kind: "caps", color: "#6f655a", size: 1.2, rotate: 14, fade: true },
+  { text: "Together", x: 30, y: 60, kind: "script", color: "#c4572e", size: 2.6, rotate: -8, fade: true },
+  { text: "КОМАНДА", x: 14, y: 78, kind: "caps", color: "#3b402d", size: 1.2, rotate: -10, fade: true },
+  { text: "ДРУЖБА", x: 42, y: 30, kind: "caps", color: "#6f655a", size: 1.3, rotate: -16, fade: true },
+  { text: "ВСТРЕЧИ", x: 40, y: 84, kind: "caps", color: "#1a1612", size: 1.2, rotate: 8, fade: true },
+  { text: "Доверие", x: 63, y: 14, kind: "script", color: "#c4572e", size: 2.4, rotate: -9, fade: true },
+  { text: "НЕТВОРКИНГ", x: 66, y: 34, kind: "caps", color: "#6f655a", size: 1.3, rotate: 18, fade: true },
+  { text: "Connect", x: 70, y: 52, kind: "script", color: "#c4572e", size: 2.4, rotate: -8, fade: true },
+  { text: "ПРОЕКТЫ", x: 64, y: 68, kind: "caps", color: "#6f655a", size: 1.2, rotate: -18, fade: true },
+  { text: "ЛЮБОВЬ", x: 78, y: 80, kind: "caps", color: "#1a1612", size: 1.3, rotate: 0, fade: true },
+  { text: "ВДОХНОВЕНИЕ", x: 56, y: 90, kind: "caps", color: "#3b402d", size: 1.05, rotate: -12, fade: true },
+  { text: "СВЯЗИ", x: 24, y: 92, kind: "caps", color: "#6f655a", size: 1.1, rotate: 10, fade: true },
+];
+
 export const phoneWords: Word[] = [
   // Phones: words lie diagonally, tilting up and down in turn, down the whole screen.
   { text: "Мечты", x: 4, y: 4, kind: "script", color: "#c4572e", size: 1.9, rotate: -12 },
@@ -173,14 +198,24 @@ function Shapes({ shapes, className }: { shapes: Shape[]; className: string }) {
   );
 }
 
+const shapesProduct: Shape[] = [
+  { x: 4.5, y: 44.0, k: "sq", c: "#c4572e", w: 22, r: 75 },
+  { x: 5.5, y: 64.0, k: "star", c: "#1a1612", w: 22, r: 270 },
+  { x: 91.0, y: 58.0, k: "tri", c: "#c4572e", w: 30, r: 105 },
+  { x: 94.0, y: 40.0, k: "ring", c: "#c4572e", w: 34, r: 75 },
+  { x: 94.0, y: 12.0, k: "sq", c: "#1a1612", w: 24, r: 195 },
+  { x: 94.0, y: 82.0, k: "tri", c: "#6f655a", w: 34, r: 60 },
+];
+
 // variant "b" (FAQ) leaves out the words meant for the empty space below the shorter About list.
 export function WordMural({ variant }: {
-  variant?: "a" | "b" | undefined;
+  variant?: "a" | "b" | "product" | undefined;
   contentWidth?: string;
   breakpoint?: string;
   mobileOpacity?: string;
 } = {}) {
-  const desktop = variant === "b" ? desktopWords.filter((w) => !w.aboutOnly) : desktopWords;
+  const product = variant === "product";
+  const desktop = product ? productWords : variant === "b" ? desktopWords.filter((w) => !w.aboutOnly) : desktopWords;
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#f3ece1] select-none">
       <div className="absolute -left-[9vw] -top-[14vh] size-[26vmin] rounded-full bg-[#3b402d]" />
@@ -190,11 +225,17 @@ export function WordMural({ variant }: {
       <svg className="absolute inset-0 size-full" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
         <path d="M62 -2 C 69 8, 83 8, 90 -2" stroke="#c4572e" strokeWidth="1.3" vectorEffect="non-scaling-stroke" />
       </svg>
-      <Words words={desktop} avoidColumn solid className="max-md:hidden" />
+      <Words words={desktop} avoidColumn={!product} solid className="max-md:hidden" />
       <Words words={phoneWords} className="md:hidden opacity-[0.15]" />
-      <Shapes shapes={shapesA} className="hidden min-[1024px]:max-[1279px]:block" />
-      <Shapes shapes={shapesB} className="hidden min-[1280px]:max-[1599px]:block" />
-      <Shapes shapes={shapesC} className="hidden min-[1600px]:block" />
+      {product ? (
+        <Shapes shapes={shapesProduct} className="hidden min-[1024px]:block" />
+      ) : (
+        <>
+          <Shapes shapes={shapesA} className="hidden min-[1024px]:max-[1279px]:block" />
+          <Shapes shapes={shapesB} className="hidden min-[1280px]:max-[1599px]:block" />
+          <Shapes shapes={shapesC} className="hidden min-[1600px]:block" />
+        </>
+      )}
     </div>
   );
 }

@@ -41,7 +41,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="border-t border-[#1a1612]/15 py-9 sm:py-12">
+    <section className="max-w-3xl border-t border-[#1a1612]/15 py-9 sm:py-12">
       <h2 className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
         {title}
       </h2>
@@ -55,8 +55,8 @@ function Section({
 function Product() {
   return (
     <main className="relative isolate min-h-[100svh] bg-[#f3ece1] text-[#1a1612]">
-      <WordMural />
-      <div className="relative z-10 mx-auto w-full max-w-3xl px-6 sm:px-10">
+      <WordMural variant="product" />
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 sm:px-10">
         <header className="flex justify-center pb-4 pt-8">
           <img
             src="/iysha-logo-line.svg?v=1"
@@ -67,28 +67,30 @@ function Product() {
           />
         </header>
 
-        <section className="flex flex-col items-center py-8 text-center md:py-10">
-          <img
-            src="/logo-faces.svg"
-            alt=""
-            aria-hidden="true"
-            className="mb-4 h-[clamp(3.5rem,10vh,6rem)] w-auto"
-          />
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#c4572e]">
-            Комьюнити продукта
-          </p>
-          <h1 className="mt-4 font-display text-[clamp(2.6rem,8vw,4.6rem)] font-medium leading-[0.98] tracking-tight">
-            Сервис знакомств, который мы строим{" "}
-            <em className="font-medium text-[#c4572e]">вместе</em>
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#1a1612]/75 sm:text-xl">
-            Знакомства для разных целей: дружба, бизнес, семья и так далее.
-            Сейчас мы собираем команду проекта
-          </p>
-          <div className="mt-8">
-            <Apply />
+        <section className="flex flex-col items-center py-8 text-center md:grid md:min-h-[calc(100svh-6.5rem)] md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-14 md:py-4 md:text-left">
+          <div className="flex flex-col items-center md:items-start">
+            <img
+              src="/logo-faces.svg"
+              alt=""
+              aria-hidden="true"
+              className="mb-4 h-[clamp(3.5rem,10vh,6rem)] w-auto md:-ml-2"
+            />
+            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#c4572e]">
+              Комьюнити продукта
+            </p>
+            <h1 className="mt-4 font-display text-[clamp(2.6rem,8vw,4.6rem)] md:text-[clamp(2.6rem,4.6vw,4.4rem)] font-medium leading-[0.98] tracking-tight">
+              Сервис знакомств, который мы строим{" "}
+              <em className="font-medium text-[#c4572e]">вместе</em>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#1a1612]/75 sm:text-xl">
+              Знакомства для разных целей: дружба, бизнес, семья и так далее.
+              Сейчас мы собираем команду проекта
+            </p>
+            <div className="mt-8">
+              <Apply />
+            </div>
           </div>
-          <div className="mt-10 w-[min(100%,24rem,calc(86svh*0.49))]">
+          <div className="mt-10 w-[min(100%,24rem)] md:mt-0 md:w-[calc((100svh-9rem)*0.49)] md:max-w-[26rem]">
             <div className="overflow-hidden rounded-[2.4rem] border border-[#1a1612]/25 bg-white shadow-[0_18px_44px_-24px_rgba(26,22,18,0.35)]">
               <img
                 src="/product-app-people.jpg"
@@ -140,7 +142,7 @@ function Product() {
           </p>
         </Section>
 
-        <section className="border-t border-[#1a1612]/15 py-9 sm:py-12">
+        <section className="max-w-3xl border-t border-[#1a1612]/15 py-9 sm:py-12">
           <h2 className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
             Как присоединиться
           </h2>
@@ -161,7 +163,7 @@ function Product() {
           </div>
         </section>
 
-        <footer className="border-t border-[#1a1612]/15 pb-12 pt-6 text-center">
+        <footer className="max-w-3xl border-t border-[#1a1612]/15 pb-12 pt-6 text-center md:text-left">
           <Link
             to="/"
             className="inline-flex min-h-12 items-center px-4 text-sm text-[#1a1612]/70 underline underline-offset-4 hover:text-[#1a1612]"
