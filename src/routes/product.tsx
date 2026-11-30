@@ -83,7 +83,7 @@ function Product() {
               <em className="font-medium text-[#c4572e]">вместе</em>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#1a1612]/75 sm:text-xl">
-              Знакомства для разных целей: дружба, бизнес, семья и другие цели.
+              Знакомства для разного: дружба, бизнес, семья и другие цели.
               Сейчас мы собираем команду проекта
             </p>
             <div className="mt-8">
@@ -103,74 +103,93 @@ function Product() {
           </div>
         </section>
 
-        <Section title="Что это">
-          <p>
-            iYSHa – экосистема знакомств. Приложение – один из ее ключевых
-            продуктов. Знакомства для нас шире, чем романтика: это любые встречи
-            людей, из которых может что-то получиться
-          </p>
-        </Section>
+        <div className="md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-14">
+          <div>
+            <Section title="Что это">
+              <p>
+                iYSHa – экосистема знакомств. Приложение – один из ее ключевых
+                продуктов. Знакомства для нас шире, чем романтика: это любые
+                встречи людей, из которых может что-то получиться
+              </p>
+            </Section>
 
-        <Section title="Почему пока не для всех">
-          <p>
-            Продукт на раннем этапе. Мы не запускаем его для широкой публики,
-            пока не собрана команда, которая будет строить его вместе с нами.
-          </p>
-          <p>
-            Поэтому это не реклама для будущих пользователей, а приглашение для
-            тех, кто хочет стоять у истоков.
-          </p>
-        </Section>
+            <Section title="Почему пока не для всех">
+              <p>
+                Продукт на раннем этапе. Мы не запускаем его для широкой
+                публики, пока не собрана команда, которая будет строить его
+                вместе с нами.
+              </p>
+              <p>
+                Поэтому это не реклама для будущих пользователей, а приглашение
+                для тех, кто хочет стоять у истоков.
+              </p>
+            </Section>
 
-        <Section title="Как мы работаем вместе">
-          <p>
-            Мы зарабатываем вместе, из общей прибыли. Прямой оплаты за работу
-            нет: это не наем исполнителей, а совместное дело.
-          </p>
-          <p>
-            Вклад человека (навыки, время, связи) оценивается долей, начиная с
-            микродолей, или другим способом, о котором договариваемся лично, в
-            том числе бартером.
-          </p>
-        </Section>
+            <Section title="Работаем вместе">
+              <p>
+                Мы нацелены на общую прибыль. Прямой оплаты за работу нет: это
+                не наем исполнителей, а совместное дело.
+              </p>
+              <p>
+                Вклад человека (навыки, время, связи) оценивается долей, начиная
+                с микродолей, или другим способом, о котором договариваемся
+                лично, в том числе бартером.
+              </p>
+            </Section>
 
-        <Section title="Кого мы ищем">
-          <p>
-            Тех, кто хочет создавать продукт, а не просто пользоваться им:
-            разработчиков, дизайнеров, маркетологов, а также тех, кто умеет
-            собирать вокруг себя людей и строить сообщества
-          </p>
-        </Section>
+            <Section title="Кого мы ищем">
+              <p>
+                Тех, кто хочет создавать продукт, а не просто пользоваться им:
+                разработчиков, дизайнеров, маркетологов, а также тех, кто умеет
+                собирать вокруг себя людей и строить сообщества
+              </p>
+            </Section>
 
-        <section className="max-w-3xl border-t border-[#1a1612]/15 py-9 sm:py-12">
-          <h2 className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
-            Как присоединиться
-          </h2>
-          <ol className="mt-6 grid gap-5 sm:grid-cols-3 sm:gap-8">
-            {steps.map((t, i) => (
-              <li key={i} className="flex gap-3 sm:block">
-                <span className="font-display text-3xl font-medium italic text-[#c4572e]">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <p className="text-base leading-snug text-[#1a1612]/75 sm:mt-1">
-                  {t}
-                </p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-8">
-            <Apply />
+            <section className="max-w-3xl border-t border-[#1a1612]/15 py-9 sm:py-12">
+              <h2 className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
+                Как присоединиться
+              </h2>
+              <ol className="mt-6 grid gap-5 sm:grid-cols-3 sm:gap-8">
+                {steps.map((t, i) => (
+                  <li key={i} className="flex gap-3 sm:block">
+                    <span className="font-display text-3xl font-medium italic text-[#c4572e]">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <p className="text-base leading-snug text-[#1a1612]/75 sm:mt-1">
+                      {t}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-8">
+                <Apply />
+              </div>
+            </section>
+
+            <footer className="max-w-3xl border-t border-[#1a1612]/15 pb-12 pt-6 text-center md:text-left">
+              <Link
+                to="/"
+                className="inline-flex min-h-12 items-center px-4 text-sm text-[#1a1612]/70 underline underline-offset-4 hover:text-[#1a1612]"
+              >
+                Комьюнити предпринимателей
+              </Link>
+            </footer>
           </div>
-        </section>
-
-        <footer className="max-w-3xl border-t border-[#1a1612]/15 pb-12 pt-6 text-center md:text-left">
-          <Link
-            to="/"
-            className="inline-flex min-h-12 items-center px-4 text-sm text-[#1a1612]/70 underline underline-offset-4 hover:text-[#1a1612]"
+          <aside
+            aria-hidden="true"
+            className="hidden md:block md:w-[calc((100svh-7.5rem)*0.49)] md:max-w-[30rem]"
           >
-            Комьюнити предпринимателей
-          </Link>
-        </footer>
+            <div className="sticky top-[3.75rem] overflow-hidden rounded-[2.4rem] border border-[#1a1612]/25 bg-white shadow-[0_18px_44px_-24px_rgba(26,22,18,0.35)]">
+              <img
+                src="/product-app-people-2.jpg"
+                alt=""
+                width={900}
+                height={1834}
+                className="block h-auto w-full"
+              />
+            </div>
+          </aside>
+        </div>
       </div>
     </main>
   );
