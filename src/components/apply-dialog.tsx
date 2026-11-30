@@ -17,7 +17,7 @@ export function ApplyDialog({
   variant = "club",
 }: {
   children: ReactNode;
-  variant?: "club" | "product";
+  variant?: "club" | "product" | "access";
 }) {
   return (
     <Dialog onOpenChange={(open) => open && track("apply_open")}>
@@ -29,7 +29,14 @@ export function ApplyDialog({
         <DialogDescription asChild>
           <div className="space-y-3 text-[15px] leading-relaxed text-[#1a1612]/80 sm:text-base">
             <p>Заявку желательно отправлять видеосообщением в Telegram.</p>
-            {variant === "product" ? (
+            {variant === "access" ? (
+              <div className="space-y-1">
+                <p>Расскажи в нем:</p>
+                <p>кто ты и чем занимаешься</p>
+                <p>какие знакомства ищешь (дружба, бизнес, семья или другое)</p>
+                <p>что для тебя важно в людях рядом</p>
+              </div>
+            ) : variant === "product" ? (
               <div className="space-y-1">
                 <p>Расскажи в нем:</p>
                 <p>кто ты и чем занимаешься</p>

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as EarlyAccessRouteImport } from './routes/early-access'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ProductRouteImport } from './routes/product'
 import { Route as StatsRouteImport } from './routes/stats'
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EarlyAccessRoute = EarlyAccessRouteImport.update({
+  id: '/early-access',
+  path: '/early-access',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FaqRoute = FaqRouteImport.update({
@@ -44,6 +50,7 @@ const StatsRoute = StatsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/early-access': typeof EarlyAccessRoute
   '/faq': typeof FaqRoute
   '/product': typeof ProductRoute
   '/stats': typeof StatsRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/early-access': typeof EarlyAccessRoute
   '/faq': typeof FaqRoute
   '/product': typeof ProductRoute
   '/stats': typeof StatsRoute
@@ -59,21 +67,30 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/early-access': typeof EarlyAccessRoute
   '/faq': typeof FaqRoute
   '/product': typeof ProductRoute
   '/stats': typeof StatsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/faq' | '/product' | '/stats'
+  fullPaths: '/' | '/about' | '/early-access' | '/faq' | '/product' | '/stats'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/faq' | '/product' | '/stats'
-  id: '__root__' | '/' | '/about' | '/faq' | '/product' | '/stats'
+  to: '/' | '/about' | '/early-access' | '/faq' | '/product' | '/stats'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/early-access'
+    | '/faq'
+    | '/product'
+    | '/stats'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  EarlyAccessRoute: typeof EarlyAccessRoute
   FaqRoute: typeof FaqRoute
   ProductRoute: typeof ProductRoute
   StatsRoute: typeof StatsRoute
@@ -93,6 +110,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/early-access': {
+      id: '/early-access'
+      path: '/early-access'
+      fullPath: '/early-access'
+      preLoaderRoute: typeof EarlyAccessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faq': {
@@ -122,6 +146,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  EarlyAccessRoute: EarlyAccessRoute,
   FaqRoute: FaqRoute,
   ProductRoute: ProductRoute,
   StatsRoute: StatsRoute,
