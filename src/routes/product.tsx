@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { ApplyDialog } from "@/components/apply-dialog";
+import { MeetingsPhone } from "@/components/meetings-phone";
 import { WordMural } from "@/components/word-mural";
 import { useNextMeeting } from "@/lib/apply";
 
@@ -87,8 +88,8 @@ function Product() {
               <em className="font-medium text-[#c4572e]">вместе</em>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#1a1612]/75 sm:text-xl">
-              Знакомства для разного: дружба, бизнес, семья и другие цели.
-              Сейчас мы собираем команду проекта
+              Знакомства для разного: дружба, бизнес, семья, мероприятия и
+              другие цели. Сейчас мы собираем команду проекта
             </p>
             <p className="mt-5 text-base leading-snug text-[#1a1612]/75 sm:text-lg">
               <span className="block">
@@ -141,6 +142,10 @@ function Product() {
                 для тех, кто хочет стоять у истоков.
               </p>
             </Section>
+
+            <div className="mx-auto my-4 w-[min(100%,24rem)] md:hidden">
+              <MeetingsPhone />
+            </div>
 
             <Section title="Работаем вместе">
               <p>
@@ -196,28 +201,7 @@ function Product() {
             aria-hidden="true"
             className="hidden md:block md:w-[calc((100svh-7.5rem)*0.49)] md:max-w-[30rem] md:pt-[16rem]"
           >
-            <div className="sticky top-[3.75rem] overflow-hidden rounded-[2.4rem] border border-[#1a1612]/25 bg-white shadow-[0_18px_44px_-24px_rgba(26,22,18,0.35)] [container-type:inline-size]">
-              <div className="relative">
-                <img
-                  src="/product-app-meetings.jpg"
-                  alt=""
-                  width={900}
-                  height={1834}
-                  className="block h-auto w-full"
-                />
-                {/* The date in the screenshot is replaced by the live one, so it never goes out of date */}
-                <div
-                  key={meeting.k}
-                  suppressHydrationWarning
-                  className="absolute left-[24.5%] top-[24%] flex h-[3%] w-[66%] items-center bg-white font-bold text-black"
-                  style={{ fontSize: "3.9cqw" }}
-                >
-                  {meeting.weekday.charAt(0).toUpperCase() +
-                    meeting.weekday.slice(1)}
-                  , {meeting.date}, {meeting.time}
-                </div>
-              </div>
-            </div>
+            <MeetingsPhone className="sticky top-[3.75rem]" />
           </aside>
         </div>
       </div>
