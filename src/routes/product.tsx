@@ -83,14 +83,14 @@ function Product() {
               <em className="font-medium text-[#c4572e]">вместе</em>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#1a1612]/75 sm:text-xl">
-              Знакомства для разных целей: дружба, бизнес, семья и так далее.
+              Знакомства для разных целей: дружба, бизнес, семья и другие цели.
               Сейчас мы собираем команду проекта
             </p>
             <div className="mt-8">
               <Apply />
             </div>
           </div>
-          <div className="mt-10 w-[min(100%,24rem)] md:mt-0 md:w-[calc((100svh-9rem)*0.49)] md:max-w-[26rem]">
+          <div className="mt-10 w-[min(100%,24rem)] md:mt-0 md:w-[calc((100svh-7.5rem)*0.49)] md:max-w-[30rem]">
             <div className="overflow-hidden rounded-[2.4rem] border border-[#1a1612]/25 bg-white shadow-[0_18px_44px_-24px_rgba(26,22,18,0.35)]">
               <img
                 src="/product-app-people.jpg"
@@ -106,7 +106,7 @@ function Product() {
         <Section title="Что это">
           <p>
             iYSHa – экосистема знакомств. Приложение – один из ее ключевых
-            продуктов. Знакомства для нас шире, чем свидания: это любые встречи
+            продуктов. Знакомства для нас шире, чем романтика: это любые встречи
             людей, из которых может что-то получиться
           </p>
         </Section>
