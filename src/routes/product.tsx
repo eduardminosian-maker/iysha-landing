@@ -79,6 +79,8 @@ function Product() {
             />
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#c4572e]">
               Комьюнити продукта
+              <span className="max-md:hidden"> · </span>
+              <span className="max-md:block">Старт в Ереване</span>
             </p>
             <h1 className="mt-4 font-display text-[clamp(2.6rem,8vw,4.6rem)] md:text-[clamp(2.6rem,4.6vw,4.4rem)] font-medium leading-[0.98] tracking-tight">
               Сервис знакомств, который мы строим{" "}
@@ -90,7 +92,8 @@ function Product() {
             </p>
             <p className="mt-5 text-base leading-snug text-[#1a1612]/75 sm:text-lg">
               <span className="block">
-                Ближайшая встреча для обсуждения продукта и тимбилдинга
+                Ближайшая встреча в Ереване для обсуждения продукта и
+                тимбилдинга
               </span>
               <span
                 key={meeting.k}
