@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { ApplyDialog } from "@/components/apply-dialog";
 import { WordMural } from "@/components/word-mural";
+import { useNextMeeting } from "@/lib/apply";
 
 // Draft of the product page. Closed to search engines until it is approved and becomes the home page.
 export const Route = createFileRoute("/product")({
@@ -53,6 +54,7 @@ function Section({
 }
 
 function Product() {
+  const meeting = useNextMeeting();
   return (
     <main className="relative isolate min-h-[100svh] bg-[#f3ece1] text-[#1a1612]">
       <WordMural variant="product" />
@@ -85,6 +87,18 @@ function Product() {
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#1a1612]/75 sm:text-xl">
               Знакомства для разного: дружба, бизнес, семья и другие цели.
               Сейчас мы собираем команду проекта
+            </p>
+            <p className="mt-5 text-base leading-snug text-[#1a1612]/75 sm:text-lg">
+              <span className="block">
+                Ближайшая встреча для обсуждения продукта и тимбилдинга
+              </span>
+              <span
+                key={meeting.k}
+                suppressHydrationWarning
+                className="block font-semibold text-[#1a1612]"
+              >
+                {meeting.date}, {meeting.time}
+              </span>
             </p>
             <div className="mt-8">
               <Apply />
@@ -177,16 +191,29 @@ function Product() {
           </div>
           <aside
             aria-hidden="true"
-            className="hidden md:block md:w-[calc((100svh-7.5rem)*0.49)] md:max-w-[30rem]"
+            className="hidden md:block md:w-[calc((100svh-7.5rem)*0.49)] md:max-w-[30rem] md:pt-[16rem]"
           >
-            <div className="sticky top-[3.75rem] overflow-hidden rounded-[2.4rem] border border-[#1a1612]/25 bg-white shadow-[0_18px_44px_-24px_rgba(26,22,18,0.35)]">
-              <img
-                src="/product-app-people-2.jpg"
-                alt=""
-                width={900}
-                height={1834}
-                className="block h-auto w-full"
-              />
+            <div className="sticky top-[3.75rem] overflow-hidden rounded-[2.4rem] border border-[#1a1612]/25 bg-white shadow-[0_18px_44px_-24px_rgba(26,22,18,0.35)] [container-type:inline-size]">
+              <div className="relative">
+                <img
+                  src="/product-app-meetings.jpg"
+                  alt=""
+                  width={900}
+                  height={1834}
+                  className="block h-auto w-full"
+                />
+                {/* The date in the screenshot is replaced by the live one, so it never goes out of date */}
+                <div
+                  key={meeting.k}
+                  suppressHydrationWarning
+                  className="absolute left-[24%] top-[23.4%] flex h-[4.4%] w-[72%] items-center bg-white font-bold text-black"
+                  style={{ fontSize: "3.9cqw" }}
+                >
+                  {meeting.weekday.charAt(0).toUpperCase() +
+                    meeting.weekday.slice(1)}
+                  , {meeting.date}, {meeting.time}
+                </div>
+              </div>
             </div>
           </aside>
         </div>
