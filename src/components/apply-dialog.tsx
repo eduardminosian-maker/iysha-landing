@@ -1,12 +1,24 @@
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { APPLY_URL } from "@/lib/apply";
 import { track } from "@/lib/track";
 
 // "Подать заявку" never goes straight to Telegram: first a short note on what the application has to be.
 // Wrap the button that should open it: <ApplyDialog><button>…</button></ApplyDialog>
-export function ApplyDialog({ children }: { children: ReactNode }) {
+export function ApplyDialog({
+  children,
+  variant = "club",
+}: {
+  children: ReactNode;
+  variant?: "club" | "product";
+}) {
   return (
     <Dialog onOpenChange={(open) => open && track("apply_open")}>
       <DialogTrigger asChild>{children}</DialogTrigger>
@@ -17,13 +29,40 @@ export function ApplyDialog({ children }: { children: ReactNode }) {
         <DialogDescription asChild>
           <div className="space-y-3 text-[15px] leading-relaxed text-[#1a1612]/80 sm:text-base">
             <p>Заявку желательно отправлять видеосообщением в Telegram.</p>
-            <div className="space-y-1">
-              <p>Расскажи в нем:</p>
-              <p><span className="text-[#c4572e]">или</span>: какой проект хочешь запустить и что уже сделал(-а) для этого</p>
-              <p><span className="text-[#c4572e]">или</span>: в команду какого проекта хотел(-а) бы попасть и в какой роли (желательно с указанием бизнес-сегмента)</p>
-              <p><span className="text-[#c4572e]">или</span>: кто ты, каких людей ищешь и для чего</p>
-            </div>
-            <p>Внимание! Дай относительно емкий ответ хотя бы на один из этих трех вопросов. От этого тоже зависит, пригласят ли тебя на встречу.</p>
+            {variant === "product" ? (
+              <div className="space-y-1">
+                <p>Расскажи в нем:</p>
+                <p>кто ты и чем занимаешься</p>
+                <p>что можешь привнести в продукт (навыки, время, связи)</p>
+                <p>
+                  почему тебе интересен этот проект и чего ты ждешь от участия
+                </p>
+              </div>
+            ) : (
+              <>
+                <div className="space-y-1">
+                  <p>Расскажи в нем:</p>
+                  <p>
+                    <span className="text-[#c4572e]">или</span>: какой проект
+                    хочешь запустить и что уже сделал(-а) для этого
+                  </p>
+                  <p>
+                    <span className="text-[#c4572e]">или</span>: в команду
+                    какого проекта хотел(-а) бы попасть и в какой роли
+                    (желательно с указанием бизнес-сегмента)
+                  </p>
+                  <p>
+                    <span className="text-[#c4572e]">или</span>: кто ты, каких
+                    людей ищешь и для чего
+                  </p>
+                </div>
+                <p>
+                  Внимание! Дай относительно емкий ответ хотя бы на один из этих
+                  трех вопросов. От этого тоже зависит, пригласят ли тебя на
+                  встречу.
+                </p>
+              </>
+            )}
           </div>
         </DialogDescription>
         <a
