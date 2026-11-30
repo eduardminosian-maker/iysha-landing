@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { ApplyDialog } from "@/components/apply-dialog";
+import { WordMural } from "@/components/word-mural";
 
 // Draft of the product page. Closed to search engines until it is approved and becomes the home page.
 export const Route = createFileRoute("/product")({
@@ -15,8 +16,8 @@ export const Route = createFileRoute("/product")({
 
 const steps = [
   "Отправь видеосообщение в Telegram",
-  "Знакомимся и обсуждаем, как ты можешь вложиться в продукт",
-  "Если подходим друг другу, ты в команде",
+  "Знакомимся и обсуждаем, как мы можем помочь друг другу",
+  "Если все окей, ты в команде",
 ];
 
 function Apply({ className = "" }: { className?: string }) {
@@ -53,29 +54,9 @@ function Section({
 
 function Product() {
   return (
-    <main className="relative min-h-[100svh] overflow-x-hidden bg-[#f3ece1] text-[#1a1612]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 select-none overflow-hidden"
-      >
-        <div className="absolute -left-[9vw] -top-[14vh] size-[26vmin] rounded-full bg-[#3b402d]" />
-        <div className="absolute -right-[10vw] -top-[14vh] size-[42vmin] rounded-full bg-[#e3d6c4]" />
-        <svg
-          className="absolute inset-0 size-full"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          fill="none"
-        >
-          <path
-            d="M62 -2 C 69 8, 83 8, 90 -2"
-            stroke="#c4572e"
-            strokeWidth="1.3"
-            vectorEffect="non-scaling-stroke"
-          />
-        </svg>
-      </div>
-
-      <div className="relative z-10 mx-auto w-full max-w-5xl px-6 sm:px-12">
+    <main className="relative isolate min-h-[100svh] bg-[#f3ece1] text-[#1a1612]">
+      <WordMural />
+      <div className="relative z-10 mx-auto w-full max-w-3xl px-6 sm:px-10">
         <header className="flex justify-center pb-4 pt-8">
           <img
             src="/iysha-logo-line.svg?v=1"
@@ -86,30 +67,28 @@ function Product() {
           />
         </header>
 
-        <section className="grid items-center gap-10 py-8 md:grid-cols-[1.15fr_0.85fr] md:py-14">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#c4572e]">
-              Продуктовое комьюнити
-            </p>
-            <h1 className="mt-4 font-display text-[clamp(2.6rem,8vw,5.2rem)] font-medium leading-[0.98] tracking-tight">
-              Сервис знакомств, который мы строим{" "}
-              <em className="font-medium text-[#c4572e]">вместе</em>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#1a1612]/75 sm:text-xl">
-              Знакомства в широком смысле: деловые, дружеские, романтические.
-              Сейчас мы собираем команду, которая создает его с нуля.
-            </p>
-            <div className="mt-8">
-              <Apply />
-            </div>
+        <section className="flex flex-col items-center py-8 text-center md:py-10">
+          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#c4572e]">
+            Комьюнити продукта
+          </p>
+          <h1 className="mt-4 font-display text-[clamp(2.6rem,8vw,4.6rem)] font-medium leading-[0.98] tracking-tight">
+            Сервис знакомств, который мы строим{" "}
+            <em className="font-medium text-[#c4572e]">вместе</em>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#1a1612]/75 sm:text-xl">
+            Знакомства для разных целей: дружба, бизнес, семья и так далее.
+            Сейчас мы собираем команду проекта
+          </p>
+          <div className="mt-8">
+            <Apply />
           </div>
-          <div className="mx-auto w-full max-w-[17rem] md:max-w-xs">
-            <div className="overflow-hidden rounded-[2.4rem] border-[6px] border-[#1a1612] bg-white shadow-[0_24px_60px_-20px_rgba(26,22,18,0.45)]">
+          <div className="mt-10 w-full max-w-[14rem]">
+            <div className="overflow-hidden rounded-[2rem] border border-[#1a1612]/25 bg-white shadow-[0_18px_44px_-24px_rgba(26,22,18,0.35)]">
               <img
                 src="/product-app-people.jpg"
                 alt="Экран приложения iYSHa"
-                width={720}
-                height={1270}
+                width={660}
+                height={1425}
                 className="block h-auto w-full"
               />
             </div>
@@ -118,9 +97,9 @@ function Product() {
 
         <Section title="Что это">
           <p>
-            iYSHa – приложение для знакомств. Знакомство для нас шире, чем
-            свидания: это любая встреча людей, из которой может что-то
-            получиться. Партнерство, дружба или близкие отношения.
+            iYSHa – экосистема знакомств. Приложение – один из ее ключевых
+            продуктов. Знакомство для нас шире, чем свидания: это любая встреча
+            людей, из которой может что-то получиться
           </p>
         </Section>
 
@@ -150,10 +129,9 @@ function Product() {
         <Section title="Кого мы ищем">
           <p>
             Тех, кто хочет создавать продукт, а не просто пользоваться им:
-            разработчиков, дизайнеров, людей из маркетинга, сообщества, права,
-            финансов и других направлений.
+            разработчиков, дизайнеров, маркетологов, а также тех, кто умеет
+            собирать вокруг себя людей и строить сообщества
           </p>
-          <p>Если не уверен(-а), подходишь ли ты, все равно напиши.</p>
         </Section>
 
         <section className="border-t border-[#1a1612]/15 py-9 sm:py-12">
