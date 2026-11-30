@@ -42,7 +42,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="max-w-3xl border-t border-[#1a1612]/15 py-9 sm:py-12">
+    <section className="max-w-3xl py-9 sm:py-12">
       <h2 className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
         {title}
       </h2>
@@ -159,7 +159,7 @@ function Product() {
               </p>
             </Section>
 
-            <section className="max-w-3xl border-t border-[#1a1612]/15 py-9 sm:py-12">
+            <section className="max-w-3xl py-9 sm:py-12">
               <h2 className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
                 Как присоединиться
               </h2>
@@ -180,7 +180,7 @@ function Product() {
               </div>
             </section>
 
-            <footer className="max-w-3xl border-t border-[#1a1612]/15 pb-12 pt-6 text-center md:text-left">
+            <footer className="max-w-3xl pb-12 pt-6 text-center md:text-left">
               <Link
                 to="/"
                 className="inline-flex min-h-12 items-center px-4 text-sm text-[#1a1612]/70 underline underline-offset-4 hover:text-[#1a1612]"
