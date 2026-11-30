@@ -68,6 +68,12 @@ function Product() {
         </header>
 
         <section className="flex flex-col items-center py-8 text-center md:py-10">
+          <img
+            src="/logo-faces.svg"
+            alt=""
+            aria-hidden="true"
+            className="mb-4 h-[clamp(3.5rem,10vh,6rem)] w-auto"
+          />
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#c4572e]">
             Комьюнити продукта
           </p>
