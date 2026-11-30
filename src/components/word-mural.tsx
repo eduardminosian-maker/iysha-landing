@@ -53,7 +53,7 @@ const productWords: Word[] = [
   { text: "ЦЕННОСТИ", x: 1.4, y: 52, kind: "v", color: "#6f655a", size: 1.0, rotate: 0 },
   { text: "КОММЬЮНИТИ", x: 97.4, y: 22, kind: "v", color: "#1a1612", size: 1.05, rotate: 0 },
   { text: "СМЫСЛЫ", x: 97.4, y: 62, kind: "v", color: "#6f655a", size: 1.0, rotate: 0 },
-  { text: "Бизнес", x: 78, y: 3, kind: "script", color: "#c4572e", size: 2.2, rotate: -5 },
+  { text: "Бизнес", x: 88.5, y: 93, kind: "script", color: "#c4572e", size: 2.2, rotate: -5 },
   { text: "Мечты", x: 1, y: 80, kind: "script", color: "#c4572e", size: 1.6, rotate: -8 },
   { text: "ЭНЕРГИЯ", x: 22, y: 9, kind: "caps", color: "#6f655a", size: 1.1, rotate: -8, fade: true },
   { text: "ЛЮДИ", x: 8, y: 14, kind: "caps", color: "#1a1612", size: 1.6, rotate: 0, fade: true },

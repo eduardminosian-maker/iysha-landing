@@ -60,7 +60,7 @@ function Product() {
     <main className="relative isolate min-h-[100svh] bg-[#f3ece1] text-[#1a1612]">
       <WordMural variant="product" />
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6 sm:px-10">
-        <header className="flex justify-center pb-4 pt-8">
+        <header className="flex justify-center pb-4 pt-8 md:absolute md:inset-x-0 md:top-0">
           <img
             src="/iysha-logo-line.svg?v=1"
             alt="IYSHA"
@@ -70,7 +70,7 @@ function Product() {
           />
         </header>
 
-        <section className="flex flex-col items-center py-8 text-center md:grid md:min-h-[calc(100svh-6.5rem)] md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-14 md:py-4 md:text-left">
+        <section className="flex flex-col items-center py-8 text-center md:grid md:min-h-[100svh] md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-14 md:py-0 md:text-left">
           <div className="flex flex-col items-center md:items-start">
             <img
               src="/logo-faces.svg"
@@ -108,7 +108,7 @@ function Product() {
               <Apply />
             </div>
           </div>
-          <div className="mt-10 w-[min(100%,24rem)] md:mt-0 md:w-[calc((100svh-7.5rem)*0.49)] md:max-w-[30rem]">
+          <div className="mt-10 w-[min(100%,24rem)] md:mt-0 md:w-[calc((100svh-7rem)*0.49)] md:max-w-[30rem]">
             <div className="overflow-hidden rounded-[2.4rem] border border-[#1a1612]/25 bg-white shadow-[0_18px_44px_-24px_rgba(26,22,18,0.35)]">
               <img
                 src="/product-app-people.jpg"
@@ -199,9 +199,9 @@ function Product() {
           </div>
           <aside
             aria-hidden="true"
-            className="hidden md:block md:w-[calc((100svh-7.5rem)*0.49)] md:max-w-[30rem] md:pt-[16rem]"
+            className="hidden md:block md:w-[calc((100svh-7rem)*0.49)] md:max-w-[30rem] md:pt-[16rem]"
           >
-            <MeetingsPhone className="sticky top-[3.75rem]" />
+            <MeetingsPhone className="sticky top-[3.5rem]" />
           </aside>
         </div>
       </div>

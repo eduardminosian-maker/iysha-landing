@@ -38,6 +38,10 @@ export function ApplyDialog({
                   другое)
                 </p>
                 <p>что для тебя важно в людях рядом</p>
+                <p>
+                  <span className="text-[#c4572e]">или</span> можешь
+                  заинтересовать нас любым другим способом
+                </p>
               </div>
             ) : variant === "product" ? (
               <div className="space-y-1">
