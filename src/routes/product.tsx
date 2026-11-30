@@ -82,13 +82,13 @@ function Product() {
           <div className="mt-8">
             <Apply />
           </div>
-          <div className="mt-10 w-full max-w-[14rem]">
-            <div className="overflow-hidden rounded-[2rem] border border-[#1a1612]/25 bg-white shadow-[0_18px_44px_-24px_rgba(26,22,18,0.35)]">
+          <div className="mt-10 w-[min(100%,24rem,calc(86svh*0.49))]">
+            <div className="overflow-hidden rounded-[2.4rem] border border-[#1a1612]/25 bg-white shadow-[0_18px_44px_-24px_rgba(26,22,18,0.35)]">
               <img
                 src="/product-app-people.jpg"
                 alt="Экран приложения iYSHa"
-                width={660}
-                height={1425}
+                width={900}
+                height={1834}
                 className="block h-auto w-full"
               />
             </div>
@@ -98,8 +98,8 @@ function Product() {
         <Section title="Что это">
           <p>
             iYSHa – экосистема знакомств. Приложение – один из ее ключевых
-            продуктов. Знакомство для нас шире, чем свидания: это любая встреча
-            людей, из которой может что-то получиться
+            продуктов. Знакомства для нас шире, чем свидания: это любые встречи
+            людей, из которых может что-то получиться
           </p>
         </Section>
 
