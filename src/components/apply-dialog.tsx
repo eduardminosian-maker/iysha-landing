@@ -47,7 +47,19 @@ export function ApplyDialog({
               <div className="space-y-1">
                 <p>Расскажи в нем:</p>
                 <p>кто ты и чем занимаешься</p>
+                <p
+                  aria-hidden="true"
+                  className="text-center text-xl leading-none text-[#c4572e]"
+                >
+                  ✦
+                </p>
                 <p>что можешь привнести в продукт (навыки, время, связи)</p>
+                <p
+                  aria-hidden="true"
+                  className="text-center text-xl leading-none text-[#c4572e]"
+                >
+                  ✦
+                </p>
                 <p>
                   почему тебе интересен этот проект и чего ты ждешь от участия
                 </p>

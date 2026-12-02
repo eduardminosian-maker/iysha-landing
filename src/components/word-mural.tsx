@@ -51,7 +51,7 @@ const desktopWords: Word[] = [
 const productWords: Word[] = [
   { text: "ИСТОКИ", x: 1.4, y: 17, kind: "v", color: "#1a1612", size: 1.05, rotate: 0 },
   { text: "ЦЕННОСТИ", x: 1.4, y: 52, kind: "v", color: "#6f655a", size: 1.0, rotate: 0 },
-  { text: "ПРОДУКТ", x: 97.4, y: 22, kind: "v", color: "#1a1612", size: 1.05, rotate: 0 },
+  { text: "ИДЕИ", x: 97.4, y: 22, kind: "v", color: "#1a1612", size: 1.05, rotate: 0 },
   { text: "СМЫСЛЫ", x: 97.4, y: 62, kind: "v", color: "#6f655a", size: 1.0, rotate: 0 },
   { text: "Бизнес", x: 88.5, y: 93, kind: "script", color: "#c4572e", size: 2.2, rotate: -5 },
   { text: "Мечты", x: 1, y: 80, kind: "script", color: "#c4572e", size: 1.6, rotate: -8 },
