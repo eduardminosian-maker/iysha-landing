@@ -44,25 +44,23 @@ export function ApplyDialog({
                 </p>
               </div>
             ) : variant === "product" ? (
-              <div className="space-y-1">
+              <div className="space-y-3">
                 <p>Расскажи в нем:</p>
-                <p>кто ты и чем занимаешься</p>
-                <p
-                  aria-hidden="true"
-                  className="text-center text-xl leading-none text-[#c4572e]"
-                >
-                  ✦
-                </p>
-                <p>что можешь привнести в продукт (навыки, время, связи)</p>
-                <p
-                  aria-hidden="true"
-                  className="text-center text-xl leading-none text-[#c4572e]"
-                >
-                  ✦
-                </p>
-                <p>
-                  почему тебе интересен этот проект и чего ты ждешь от участия
-                </p>
+                {[
+                  "кто ты и чем занимаешься",
+                  "что можешь привнести в продукт (навыки, время, связи)",
+                  "почему тебе интересен этот проект и чего ты ждешь от участия",
+                ].map((t) => (
+                  <p key={t} className="flex gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="text-xl leading-snug text-[#c4572e]"
+                    >
+                      ✦
+                    </span>
+                    <span>{t}</span>
+                  </p>
+                ))}
               </div>
             ) : (
               <>
