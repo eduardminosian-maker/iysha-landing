@@ -1,38 +1,26 @@
-// Background of the product page: white, small corner circles (as in the team-building poster) and,
-// on wide screens, two tidy rows of faint words above and below the text. Fixed, never catches clicks.
-const top = [
-  { t: "Мечты", k: "s" },
-  { t: "ДРУЖБА", k: "c" },
-  { t: "Доверие", k: "s" },
-];
-const bottom = [
-  { t: "СМЫСЛЫ", k: "c" },
-  { t: "Бизнес", k: "s" },
-  { t: "ВСТРЕЧИ", k: "c" },
-];
+import { GLYPHS } from "./product-glyphs";
 
-function Row({ items, y }: { items: { t: string; k: string }[]; y: string }) {
-  return (
-    <div
-      className="absolute left-[30%] right-[34%] hidden items-baseline justify-between md:flex"
-      style={{ top: y }}
-    >
-      {items.map((w, i) => (
-        <span
-          key={w.t}
-          className={`select-none whitespace-nowrap leading-none ${
-            w.k === "s"
-              ? "font-script text-[3rem] text-[#c4572e]/35"
-              : "font-sans text-[1.2rem] font-bold tracking-[0.3em] text-[#9a9a9a]/45"
-          }`}
-          style={{ transform: `rotate(${i % 2 ? 6 : -6}deg)` }}
-        >
-          {w.t}
-        </span>
-      ))}
-    </div>
-  );
-}
+// Background of the product page: white, small corner circles (as in the team-building poster) and
+// the logo letters i Y S H a scattered all over, pale, so the text stays readable. Fixed, never catches clicks.
+const KEYS = ["i", "Y", "S", "H", "a"];
+
+// Fixed "random" layout (same on every render): a jittered grid of 4 columns x 5 rows.
+const LETTERS = Array.from({ length: 20 }, (_, n) => {
+  const col = n % 4;
+  const row = Math.floor(n / 4);
+  const r = (m: number) => {
+    const v = Math.sin((n + 1) * 12.9898 * m) * 43758.5453;
+    return v - Math.floor(v);
+  };
+  return {
+    k: KEYS[(n * 3 + row) % 5]!,
+    x: col * 25 + 3 + r(1) * 17,
+    y: row * 20 + 2 + r(2) * 12,
+    rot: Math.round(-50 + r(3) * 100),
+    size: 2.6 + r(4) * 2.2,
+    mobile: n % 2 === 0,
+  };
+});
 
 export function ProductBackdrop() {
   return (
@@ -44,8 +32,26 @@ export function ProductBackdrop() {
       <div className="absolute -right-[4vw] top-[13vw] size-[19vw] rounded-full bg-[#e5262f] md:-right-[2vmax] md:top-[10vh] md:size-[5vmax]" />
       <div className="absolute -bottom-[14vw] -left-[16vw] size-[34vw] rounded-full bg-[#f6f6f6] shadow-[0_0_30px_rgba(0,0,0,0.07)] md:-bottom-[3vmax] md:-left-[6vmax] md:size-[16vmax]" />
       <div className="absolute -bottom-[34vw] -right-[22vw] size-[70vw] rounded-full bg-[#e6e6e6] md:-bottom-[9vmax] md:-right-[6vmax] md:size-[24vmax]" />
-      <Row items={top} y="9%" />
-      <Row items={bottom} y="88%" />
+      {LETTERS.map((l, i) => {
+        const g = GLYPHS[l.k]!;
+        const h = l.size * 1.2;
+        return (
+          <svg
+            key={i}
+            viewBox={g.vb}
+            className={`absolute text-[#bdbdbd] opacity-40 ${l.mobile ? "" : "max-md:hidden"} ${l.x < 30 && l.y > 22 && l.y < 78 ? "md:hidden" : ""}`}
+            style={{
+              left: `${l.x}%`,
+              top: `${l.y}%`,
+              height: `${h}rem`,
+              width: `${(h * g.w) / g.h}rem`,
+              transform: `rotate(${l.rot}deg)`,
+            }}
+            fill="currentColor"
+            dangerouslySetInnerHTML={{ __html: g.html }}
+          />
+        );
+      })}
     </div>
   );
 }
