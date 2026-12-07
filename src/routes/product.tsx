@@ -55,21 +55,35 @@ function Section({
   );
 }
 
+function PeoplePhone() {
+  return (
+    <div className="w-full overflow-hidden rounded-[2.4rem] border border-[#1a1612]/25 bg-white shadow-[0_18px_44px_-24px_rgba(26,22,18,0.35)]">
+      <img
+        src="/product-app-people.jpg"
+        alt="Экран приложения iYSHa"
+        width={900}
+        height={1834}
+        className="block h-auto w-full"
+      />
+    </div>
+  );
+}
+
 function Product() {
   const meeting = useNextMeeting();
   return (
     <main className="relative isolate min-h-[100svh] bg-white text-[#1a1612]">
       <ProductBackdrop />
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 sm:px-10">
-        <section className="flex flex-col items-center pb-8 pt-24 text-center md:grid md:min-h-[100svh] md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-14 md:py-0">
-          <div className="relative flex flex-col items-center text-center">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 sm:px-10 md:grid md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_auto] md:gap-10 lg:gap-14">
+        <div>
+          <div className="relative flex flex-col items-center pt-24 text-center md:sticky md:top-0 md:h-[100svh] md:justify-center md:pt-0">
             <img
               src="/logo-faces.svg"
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-[2.5rem] -z-10 h-[clamp(11rem,30vh,22rem)] w-auto -translate-x-1/2 opacity-[0.13]"
+              className="pointer-events-none absolute left-1/2 top-[6rem] -z-10 h-[clamp(11rem,30vh,22rem)] w-auto -translate-x-1/2 opacity-[0.13] md:top-1/2 md:-translate-y-[58%]"
             />
-            <h1 className="font-display text-[clamp(2.9rem,10vw,4.6rem)] font-medium leading-[1.02] tracking-tight md:text-[clamp(2.9rem,5.2vw,5rem)]">
+            <h1 className="font-display text-[clamp(2.9rem,10vw,4.6rem)] font-medium leading-[1.02] tracking-tight md:text-[clamp(2.6rem,3.6vw,3.6rem)]">
               Экосистема
               <br />
               знакомств
@@ -79,16 +93,16 @@ function Product() {
               alt="iYSHa"
               width={420}
               height={110}
-              className="mt-3 block h-auto w-[min(70%,17rem)] md:w-[min(70%,21rem)]"
+              className="mt-3 block h-auto w-[min(70%,17rem)] md:w-full"
             />
-            <span
-              aria-hidden="true"
-              className="mt-8 block h-px w-16 bg-[#1a1612]/30"
-            />
-            <p className="mt-6 text-sm font-bold uppercase tracking-[0.32em] text-[#c4572e] sm:text-base">
-              Комьюнити продукта
-              <span className="max-md:hidden"> · </span>
-              <span className="max-md:block">Старт в Ереване</span>
+          </div>
+        </div>
+
+        <div>
+          <section className="flex flex-col items-center py-8 text-center md:min-h-[100svh] md:items-start md:justify-center md:py-0 md:text-left">
+            <p className="text-sm font-bold uppercase tracking-[0.3em] text-[#c4572e]">
+              <span className="block">Комьюнити продукта</span>
+              <span className="block">Старт в Ереване</span>
             </p>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#1a1612]/75 sm:text-xl">
               Знакомства для разного: дружба, бизнес, семья, мероприятия и
@@ -113,21 +127,12 @@ function Product() {
             <div className="mt-8">
               <Apply />
             </div>
-          </div>
-          <div className="mt-10 w-[min(100%,24rem)] md:mt-0 md:w-[calc((100svh-7rem)*0.49)] md:max-w-[30rem]">
-            <div className="overflow-hidden rounded-[2.4rem] border border-[#1a1612]/25 bg-white shadow-[0_18px_44px_-24px_rgba(26,22,18,0.35)]">
-              <img
-                src="/product-app-people.jpg"
-                alt="Экран приложения iYSHa"
-                width={900}
-                height={1834}
-                className="block h-auto w-full"
-              />
-            </div>
-          </div>
-        </section>
+          </section>
 
-        <div className="md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-14">
+          <div className="mx-auto mb-6 w-[min(100%,24rem)] md:hidden">
+            <PeoplePhone />
+          </div>
+
           <div>
             <Section title="Что это">
               <p>
@@ -206,13 +211,17 @@ function Product() {
               </div>
             </section>
           </div>
-          <aside
-            aria-hidden="true"
-            className="hidden md:block md:w-[calc((100svh-7rem)*0.49)] md:max-w-[30rem] md:pt-[16rem]"
-          >
-            <MeetingsPhone className="sticky top-[3.5rem]" />
-          </aside>
         </div>
+
+        <aside
+          aria-hidden="true"
+          className="hidden md:block md:w-[calc((100svh-7rem)*0.49)] md:max-w-[30rem]"
+        >
+          <div className="flex md:h-[100svh] md:items-center">
+            <PeoplePhone />
+          </div>
+          <MeetingsPhone className="sticky top-[3.5rem] mt-8" />
+        </aside>
       </div>
     </main>
   );
