@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { ApplyDialog } from "@/components/apply-dialog";
 import { MeetingsPhone } from "@/components/meetings-phone";
-import { WordMural } from "@/components/word-mural";
+import { ProductBackdrop } from "@/components/product-backdrop";
 import { useNextMeeting } from "@/lib/apply";
 
 // Draft of the product page. Closed to search engines until it is approved and becomes the home page.
@@ -28,7 +28,7 @@ function Apply({ className = "" }: { className?: string }) {
     <ApplyDialog variant="product">
       <button
         type="button"
-        className={`inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-[#1a1612] px-8 text-base font-bold text-[#f3ece1] transition-colors hover:bg-black ${className}`}
+        className={`inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-[#111] px-8 text-base font-bold text-white transition-colors hover:bg-black ${className}`}
       >
         Подать заявку <ArrowRight aria-hidden="true" className="size-4" />
       </button>
@@ -58,36 +58,38 @@ function Section({
 function Product() {
   const meeting = useNextMeeting();
   return (
-    <main className="relative isolate min-h-[100svh] bg-[#f3ece1] text-[#1a1612]">
-      <WordMural variant="product" />
+    <main className="relative isolate min-h-[100svh] bg-white text-[#1a1612]">
+      <ProductBackdrop />
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6 sm:px-10">
-        <header className="flex justify-center pb-4 pt-8 md:absolute md:inset-x-0 md:top-0">
-          <img
-            src="/iysha-logo-line.svg?v=1"
-            alt="IYSHA"
-            width={420}
-            height={110}
-            className="block h-auto w-40"
-          />
-        </header>
-
-        <section className="flex flex-col items-center py-8 text-center md:grid md:min-h-[100svh] md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-14 md:py-0 md:text-left">
-          <div className="flex flex-col items-center md:items-start">
+        <section className="flex flex-col items-center pb-8 pt-24 text-center md:grid md:min-h-[100svh] md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-14 md:py-0">
+          <div className="relative flex flex-col items-center text-center">
             <img
               src="/logo-faces.svg"
               alt=""
               aria-hidden="true"
-              className="mb-4 h-[clamp(3.5rem,10vh,6rem)] w-auto md:-ml-2"
+              className="pointer-events-none absolute left-1/2 top-[2.5rem] -z-10 h-[clamp(11rem,30vh,22rem)] w-auto -translate-x-1/2 opacity-[0.13]"
             />
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#c4572e]">
+            <h1 className="font-display text-[clamp(2.9rem,10vw,4.6rem)] font-medium leading-[1.02] tracking-tight md:text-[clamp(2.9rem,5.2vw,5rem)]">
+              Экосистема
+              <br />
+              знакомств
+            </h1>
+            <img
+              src="/iysha-logo-line.svg?v=1"
+              alt="iYSHa"
+              width={420}
+              height={110}
+              className="mt-3 block h-auto w-[min(70%,17rem)] md:w-[min(70%,21rem)]"
+            />
+            <span
+              aria-hidden="true"
+              className="mt-8 block h-px w-16 bg-[#1a1612]/30"
+            />
+            <p className="mt-6 text-sm font-bold uppercase tracking-[0.32em] text-[#c4572e] sm:text-base">
               Комьюнити продукта
               <span className="max-md:hidden"> · </span>
               <span className="max-md:block">Старт в Ереване</span>
             </p>
-            <h1 className="mt-4 font-display text-[clamp(2.6rem,8vw,4.6rem)] md:text-[clamp(2.6rem,4.6vw,4.4rem)] font-medium leading-[0.98] tracking-tight">
-              Экосистема знакомств, которую строим{" "}
-              <em className="font-medium text-[#c4572e]">вместе</em>
-            </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#1a1612]/75 sm:text-xl">
               Знакомства для разного: дружба, бизнес, семья, мероприятия и
               другие цели
@@ -141,8 +143,8 @@ function Product() {
 
             <Section title="Сферы экосистемы">
               <p>
-                Кафе и рестораны, парфюмерия, косметика, танцклубы, свадебное
-                агентство, издательство, СМИ
+                Клубы, соцсети, кафе, рестораны, парфюмерия, косметика,
+                свадебные агентства, издательства, СМИ
               </p>
               <p>
                 Если видишь, что твоя сфера тоже может влиться в нашу
@@ -174,7 +176,7 @@ function Product() {
               </p>
             </Section>
 
-            <Section title="Кого мы ищем">
+            <Section title="Кого ищем">
               <p>
                 Тех, кто хочет создавать продукт и пользоваться им:
                 разработчиков, дизайнеров, маркетологов, блогеров, рестораторов,
