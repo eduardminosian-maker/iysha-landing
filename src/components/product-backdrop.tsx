@@ -32,7 +32,7 @@ export function ProductBackdrop() {
       <div className="absolute -right-[4vw] top-[13vw] size-[19vw] rounded-full bg-[#e5262f] max-md:hidden md:-right-[2vmax] md:top-[10vh] md:size-[5vmax]" />
       <div className="absolute -bottom-[14vw] -left-[16vw] size-[34vw] rounded-full bg-[#f6f6f6] shadow-[0_0_30px_rgba(0,0,0,0.07)] md:-bottom-[3vmax] md:-left-[6vmax] md:size-[16vmax]" />
       <div className="absolute -bottom-[34vw] -right-[22vw] size-[70vw] rounded-full bg-[#e6e6e6] md:-bottom-[9vmax] md:-right-[6vmax] md:size-[24vmax]" />
-      <div className="absolute left-[7vmax] -top-[2vmax] size-[4vmax] rounded-full bg-[#1f6b3a] max-md:hidden" />
+      <div className="absolute left-[26%] top-[91%] size-[3.2vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1f6b3a] max-md:hidden" />
       {LETTERS.map((l, i) => {
         const g = GLYPHS[l.k]!;
         const h = l.size * 1.2;
@@ -77,8 +77,8 @@ export function MobileDecor() {
   return (
     <div aria-hidden="true" className="pointer-events-none md:hidden">
       <div className="absolute -left-[17vw] -top-[11vw] -z-10 size-[35vw] rounded-full bg-[#111]" />
-      <div className="absolute -right-[4vw] top-[13vw] -z-10 size-[19vw] rounded-full bg-[#e5262f]" />
-      <div className="absolute left-[60vw] -top-[5vw] -z-10 size-[12vw] rounded-full bg-[#1f6b3a]" />
+      <div className="absolute -right-[11vw] top-[13vw] -z-10 size-[19vw] rounded-full bg-[#e5262f]" />
+      <div className="absolute left-[4vw] top-[103vw] -z-10 size-[10vw] rounded-full bg-[#1f6b3a]" />
       <div className="absolute inset-x-0 bottom-0 top-[30rem] -z-10 overflow-hidden">
         {FLOW.map((l, i) => {
           const g = GLYPHS[l.k]!;

@@ -3,7 +3,7 @@
 export function ProductPoster({ className = "" }: { className?: string }) {
   return (
     <svg
-      viewBox="90 115 955 965"
+      viewBox="45 115 990 965"
       role="img"
       aria-label="Экосистема знакомств iYSHa"
       className={className}

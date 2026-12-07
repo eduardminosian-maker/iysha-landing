@@ -76,7 +76,7 @@ function PeoplePhone() {
 function Product() {
   const meeting = useNextMeeting();
   return (
-    <main className="relative isolate min-h-[100svh] bg-white text-[#1a1612]">
+    <main className="relative isolate min-h-[100svh] overflow-x-clip bg-white text-[#1a1612]">
       <ProductBackdrop />
       <MobileDecor />
       <div className="relative z-10 mx-auto w-full max-w-[92rem] px-6 sm:px-8 md:grid md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)_auto] md:gap-10 lg:gap-14">
