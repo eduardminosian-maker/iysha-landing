@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { ApplyDialog } from "@/components/apply-dialog";
 import { MeetingsPhone } from "@/components/meetings-phone";
-import { ProductBackdrop } from "@/components/product-backdrop";
+import { MobileDecor, ProductBackdrop } from "@/components/product-backdrop";
 import { ProductPoster } from "@/components/product-poster";
 import { useNextMeeting } from "@/lib/apply";
 
@@ -76,8 +76,9 @@ function PeoplePhone() {
 function Product() {
   const meeting = useNextMeeting();
   return (
-    <main className="relative isolate min-h-[100svh] bg-white text-[#1a1612] max-md:[text-shadow:0_0_6px_#fff,0_0_10px_#fff,0_0_16px_#fff,0_0_24px_#fff]">
+    <main className="relative isolate min-h-[100svh] bg-white text-[#1a1612]">
       <ProductBackdrop />
+      <MobileDecor />
       <div className="relative z-10 mx-auto w-full max-w-[92rem] px-6 sm:px-8 md:grid md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)_auto] md:gap-10 lg:gap-14">
         <div>
           <div className="flex justify-center pt-10 md:sticky md:top-0 md:h-[100svh] md:items-center md:pt-0">

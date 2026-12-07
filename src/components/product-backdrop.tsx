@@ -28,10 +28,11 @@ export function ProductBackdrop() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-white"
     >
-      <div className="absolute -left-[17vw] -top-[11vw] size-[35vw] rounded-full bg-[#111] md:-left-[3vmax] md:-top-[3vmax] md:size-[9vmax]" />
-      <div className="absolute -right-[4vw] top-[13vw] size-[19vw] rounded-full bg-[#e5262f] md:-right-[2vmax] md:top-[10vh] md:size-[5vmax]" />
+      <div className="absolute -left-[17vw] -top-[11vw] size-[35vw] rounded-full bg-[#111] max-md:hidden md:-left-[3vmax] md:-top-[3vmax] md:size-[9vmax]" />
+      <div className="absolute -right-[4vw] top-[13vw] size-[19vw] rounded-full bg-[#e5262f] max-md:hidden md:-right-[2vmax] md:top-[10vh] md:size-[5vmax]" />
       <div className="absolute -bottom-[14vw] -left-[16vw] size-[34vw] rounded-full bg-[#f6f6f6] shadow-[0_0_30px_rgba(0,0,0,0.07)] md:-bottom-[3vmax] md:-left-[6vmax] md:size-[16vmax]" />
       <div className="absolute -bottom-[34vw] -right-[22vw] size-[70vw] rounded-full bg-[#e6e6e6] md:-bottom-[9vmax] md:-right-[6vmax] md:size-[24vmax]" />
+      <div className="absolute left-[7vmax] -top-[2vmax] size-[4vmax] rounded-full bg-[#1f6b3a] max-md:hidden" />
       {LETTERS.map((l, i) => {
         const g = GLYPHS[l.k]!;
         const h = l.size * 1.2;
@@ -39,7 +40,7 @@ export function ProductBackdrop() {
           <svg
             key={i}
             viewBox={g.vb}
-            className={`absolute text-[#bdbdbd] opacity-40 ${l.mobile ? "" : "max-md:hidden"} ${l.x < 30 && l.y > 22 && l.y < 78 ? "md:hidden" : ""}`}
+            className={`absolute text-[#bdbdbd] opacity-40 max-md:hidden  ${l.x < 30 && l.y > 22 && l.y < 78 ? "md:hidden" : ""}`}
             style={{
               left: `${l.x}%`,
               top: `${l.y}%`,
@@ -52,6 +53,54 @@ export function ProductBackdrop() {
           />
         );
       })}
+    </div>
+  );
+}
+
+// Phone only: circles sit at the very top of the page and scroll away with it (so text never runs over
+// them), and the scattered letters start only below the poster.
+const FLOW = Array.from({ length: 26 }, (_, n) => {
+  const r = (m: number) => {
+    const v = Math.sin((n + 3) * 9.1337 * m) * 43758.5453;
+    return v - Math.floor(v);
+  };
+  return {
+    k: KEYS[(n * 2 + 1) % 5]!,
+    x: 4 + r(1) * 78,
+    y: n * 8 + r(2) * 3,
+    rot: Math.round(-50 + r(3) * 100),
+    size: 2.2 + r(4) * 1.6,
+  };
+});
+
+export function MobileDecor() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none md:hidden">
+      <div className="absolute -left-[17vw] -top-[11vw] -z-10 size-[35vw] rounded-full bg-[#111]" />
+      <div className="absolute -right-[4vw] top-[13vw] -z-10 size-[19vw] rounded-full bg-[#e5262f]" />
+      <div className="absolute left-[60vw] -top-[5vw] -z-10 size-[12vw] rounded-full bg-[#1f6b3a]" />
+      <div className="absolute inset-x-0 bottom-0 top-[30rem] -z-10 overflow-hidden">
+        {FLOW.map((l, i) => {
+          const g = GLYPHS[l.k]!;
+          const h = l.size * 1.2;
+          return (
+            <svg
+              key={i}
+              viewBox={g.vb}
+              className="absolute text-[#bdbdbd] opacity-40"
+              style={{
+                left: `${l.x}%`,
+                top: `${l.y}rem`,
+                height: `${h}rem`,
+                width: `${(h * g.w) / g.h}rem`,
+                transform: `rotate(${l.rot}deg)`,
+              }}
+              fill="currentColor"
+              dangerouslySetInnerHTML={{ __html: g.html }}
+            />
+          );
+        })}
+      </div>
     </div>
   );
 }
