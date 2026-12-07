@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { ApplyDialog } from "@/components/apply-dialog";
 import { MeetingsPhone } from "@/components/meetings-phone";
 import { ProductBackdrop } from "@/components/product-backdrop";
+import { ProductPoster } from "@/components/product-poster";
 import { useNextMeeting } from "@/lib/apply";
 
 // Draft of the product page. Closed to search engines until it is approved and becomes the home page.
@@ -79,56 +80,8 @@ function Product() {
       <ProductBackdrop />
       <div className="relative z-10 mx-auto w-full max-w-[92rem] px-6 sm:px-8 md:grid md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)_auto] md:gap-10 lg:gap-14">
         <div>
-          <div className="flex justify-center pt-14 md:sticky md:top-0 md:h-[100svh] md:items-center md:pt-0">
-            <div className="relative aspect-[4/5] w-[min(100%,26rem)] [container-type:inline-size] md:w-full">
-              <img
-                src="/logo-faces.svg"
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-[48%] h-[58cqw] w-auto -translate-x-1/2 -translate-y-1/2 opacity-[0.2]"
-              />
-              <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <h1 className="text-center font-display text-[12.5cqw] font-medium leading-[1.02] tracking-tight">
-                  Экосистема
-                  <br />
-                  знакомств
-                </h1>
-                <img
-                  src="/iysha-logo-line.svg?v=1"
-                  alt="iYSHa"
-                  width={420}
-                  height={110}
-                  className="mt-[2cqw] block h-auto w-[56cqw]"
-                />
-              </div>
-              <span aria-hidden="true" className={`${L} left-[44%] top-[3%]`}>
-                i
-              </span>
-              <span
-                aria-hidden="true"
-                className={`${L} right-[2%] top-[33%] rotate-[-30deg]`}
-              >
-                Y
-              </span>
-              <span
-                aria-hidden="true"
-                className={`${L} bottom-[9%] right-[10%] rotate-[18deg]`}
-              >
-                S
-              </span>
-              <span
-                aria-hidden="true"
-                className={`${L} bottom-[8%] left-[8%] rotate-[-38deg]`}
-              >
-                H
-              </span>
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute left-[1%] top-[33%] -rotate-[14deg] select-none font-display text-[22cqw] italic leading-none text-[#cfcfcf]"
-              >
-                a
-              </span>
-            </div>
+          <div className="flex justify-center pt-10 md:sticky md:top-0 md:h-[100svh] md:items-center md:pt-0">
+            <ProductPoster className="h-auto w-[min(100%,28rem)] md:w-full" />
           </div>
         </div>
 
