@@ -72,11 +72,41 @@ const FLOW = Array.from({ length: 26 }, (_, n) => {
   };
 });
 
+// Phone only: the five letters around the poster at the top of the page.
+const AROUND = [
+  { k: "Y", x: 6, y: 4.5, rot: 72.5, h: 3.4 },
+  { k: "i", x: 72, y: 2.2, rot: 0, h: 3.6 },
+  { k: "a", x: 87, y: 12, rot: -72.5, h: 2.6 },
+  { k: "H", x: -2, y: 15, rot: -144, h: 3.2 },
+  { k: "S", x: 80, y: 19, rot: 143.5, h: 3 },
+];
+
 export function MobileDecor() {
   return (
     <div aria-hidden="true" className="pointer-events-none md:hidden">
       <div className="absolute -left-[17vw] -top-[11vw] -z-10 size-[35vw] rounded-full bg-[#111]" />
       <div className="absolute -right-[11vw] top-[13vw] -z-10 size-[19vw] rounded-full bg-[#e5262f]" />
+      <div className="absolute inset-x-0 top-0 -z-10 h-[30rem] overflow-hidden">
+        {AROUND.map((l) => {
+          const g = GLYPHS[l.k]!;
+          return (
+            <svg
+              key={l.k}
+              viewBox={g.vb}
+              className="absolute text-[#bdbdbd] opacity-40"
+              style={{
+                left: `${l.x}%`,
+                top: `${l.y}rem`,
+                height: `${l.h}rem`,
+                width: `${(l.h * g.w) / g.h}rem`,
+                transform: `rotate(${l.rot}deg)`,
+              }}
+              fill="currentColor"
+              dangerouslySetInnerHTML={{ __html: g.html }}
+            />
+          );
+        })}
+      </div>
       <div className="absolute inset-x-0 bottom-0 top-[30rem] -z-10 overflow-hidden">
         {FLOW.map((l, i) => {
           const g = GLYPHS[l.k]!;

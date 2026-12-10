@@ -82,7 +82,7 @@ function Product() {
       <div className="relative z-10 mx-auto w-full max-w-[92rem] px-6 sm:px-8 md:max-w-none md:pr-14 md:grid md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)_auto] md:gap-10 lg:gap-14">
         <div>
           <div className="flex justify-center pt-10 md:sticky md:top-0 md:h-[100svh] md:items-center md:pt-0">
-            <ProductPoster className="h-auto w-[min(86%,24rem)] md:w-full" />
+            <ProductPoster className="h-auto w-[min(86%,24rem)] md:w-full md:-translate-y-[9svh]" />
           </div>
         </div>
 
@@ -112,7 +112,7 @@ function Product() {
                 {meeting.date}, {meeting.time}
               </span>
             </p>
-            <div className="mt-8">
+            <div className="mt-8 md:flex md:w-full md:justify-center">
               <Apply />
             </div>
           </section>
@@ -195,7 +195,7 @@ function Product() {
                   </li>
                 ))}
               </ol>
-              <div className="mt-8">
+              <div className="mt-8 md:flex md:w-full md:justify-center">
                 <Apply />
               </div>
             </section>
