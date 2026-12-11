@@ -4,17 +4,17 @@ import { GLYPHS } from "./product-glyphs";
 // the logo letters i Y S H a scattered all over, pale, so the text stays readable. Fixed, never catches clicks.
 const KEYS = ["i", "Y", "S", "H", "a"];
 
-// Fixed "random" layout (same on every render): a jittered grid of 4 columns x 5 rows.
-const LETTERS = Array.from({ length: 20 }, (_, n) => {
-  const col = n % 4;
-  const row = Math.floor(n / 4);
+// Fixed "random" layout (same on every render): a jittered grid of 6 columns x 5 rows.
+const LETTERS = Array.from({ length: 30 }, (_, n) => {
+  const col = n % 6;
+  const row = Math.floor(n / 6);
   const r = (m: number) => {
     const v = Math.sin((n + 1) * 12.9898 * m) * 43758.5453;
     return v - Math.floor(v);
   };
   return {
     k: KEYS[(n * 3 + row) % 5]!,
-    x: col * 25 + 3 + r(1) * 17,
+    x: col * 16.5 + 1 + r(1) * 10,
     y: row * 20 + 2 + r(2) * 12,
     rot: Math.round(-50 + r(3) * 100),
     size: 2.6 + r(4) * 2.2,
@@ -39,7 +39,7 @@ export function ProductBackdrop() {
           <svg
             key={i}
             viewBox={g.vb}
-            className={`absolute text-[#bdbdbd] opacity-40 max-md:hidden  ${l.x < 30 && l.y > 22 && l.y < 78 ? "md:hidden" : ""}`}
+            className={`absolute text-[#bdbdbd] opacity-40 max-md:hidden `}
             style={{
               left: `${l.x}%`,
               top: `${l.y}%`,
