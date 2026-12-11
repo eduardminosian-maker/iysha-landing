@@ -79,7 +79,7 @@ function Product() {
     <main className="relative isolate min-h-[100svh] overflow-x-clip bg-white text-[#1a1612]">
       <ProductBackdrop />
       <MobileDecor />
-      <div className="relative z-10 mx-auto w-full max-w-[92rem] px-6 sm:px-8 md:max-w-none md:pr-14 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-10 lg:gap-14">
+      <div className="relative z-10 mx-auto w-full max-w-[92rem] px-6 sm:px-8 md:max-w-none md:pr-[clamp(3.5rem,8vw,9rem)] md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-10 lg:gap-14">
         <div>
           <section className="flex flex-col items-center pb-8 pt-10 text-center md:min-h-[100svh] md:justify-center md:py-0">
             <ProductPoster className="mb-8 h-auto w-[min(70%,19rem)] md:mb-5 md:w-[min(100%,19rem,calc(28svh*1.05))]" />
