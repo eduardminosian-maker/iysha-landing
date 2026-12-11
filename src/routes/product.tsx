@@ -79,15 +79,10 @@ function Product() {
     <main className="relative isolate min-h-[100svh] overflow-x-clip bg-white text-[#1a1612]">
       <ProductBackdrop />
       <MobileDecor />
-      <div className="relative z-10 mx-auto w-full max-w-[92rem] px-6 sm:px-8 md:max-w-none md:pr-14 md:grid md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)_auto] md:gap-10 lg:gap-14">
+      <div className="relative z-10 mx-auto w-full max-w-[92rem] px-6 sm:px-8 md:max-w-none md:pr-14 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-10 lg:gap-14">
         <div>
-          <div className="flex justify-center pt-10 md:sticky md:top-0 md:h-[100svh] md:items-center md:pt-0">
-            <ProductPoster className="h-auto w-[min(86%,24rem)] md:w-full md:-translate-y-[9svh]" />
-          </div>
-        </div>
-
-        <div>
-          <section className="flex flex-col items-center py-8 text-center md:min-h-[100svh] md:items-start md:justify-center md:py-0 md:text-left">
+          <section className="flex flex-col items-center pb-8 pt-10 text-center md:min-h-[100svh] md:justify-center md:py-0">
+            <ProductPoster className="mb-8 h-auto w-[min(86%,24rem)] md:mb-6 md:w-[min(100%,24rem,calc(36svh*1.05))]" />
             <p className="text-sm font-bold uppercase tracking-[0.3em] text-[#c4572e]">
               <span className="block">Комьюнити продукта</span>
               <span className="block">Старт в Ереване</span>
@@ -121,7 +116,7 @@ function Product() {
             <PeoplePhone />
           </div>
 
-          <div>
+          <div className="md:mx-auto md:max-w-2xl">
             <Section title="Что это">
               <p>
                 iYSHa – экосистема знакомств. Приложение – одно из ее ключевых
