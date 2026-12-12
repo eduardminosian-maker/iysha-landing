@@ -19,16 +19,23 @@ export function ApplyDialog({
   children: ReactNode;
   variant?: "club" | "product" | "access";
 }) {
+  const product = variant === "product";
   return (
     <Dialog onOpenChange={(open) => open && track("apply_open")}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl border-[#1a1612]/15 bg-[#f3ece1] p-6 text-[#1a1612] sm:p-8">
+      <DialogContent
+        className={`w-[calc(100%-2rem)] max-w-md rounded-2xl border-[#1a1612]/15 p-6 text-[#1a1612] sm:p-8 ${product ? "bg-[#f1f1f1]" : "bg-[#f3ece1]"}`}
+      >
         <DialogTitle className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
-          Заявка – видеосообщением
+          {product ? "Давай знакомиться" : "Заявка – видеосообщением"}
         </DialogTitle>
         <DialogDescription asChild>
           <div className="space-y-3 text-[15px] leading-relaxed text-[#1a1612]/80 sm:text-base">
-            <p>Заявку желательно отправлять видеосообщением в Telegram.</p>
+            <p>
+              {product
+                ? "Запиши короткое видеосообщение и отправь в Telegram"
+                : "Заявку желательно отправлять видеосообщением в Telegram."}
+            </p>
             {variant === "access" ? (
               <div className="space-y-1">
                 <p>Расскажи в нем:</p>
@@ -48,8 +55,8 @@ export function ApplyDialog({
                 <p>Расскажи в нем:</p>
                 {[
                   "кто ты и чем занимаешься",
-                  "что можешь привнести в продукт (навыки, время, связи)",
-                  "почему тебе интересен этот проект и чего ты ждешь от участия",
+                  "что тебя заинтересовало в проекте",
+                  "с какими людьми хотел(-а) бы познакомиться и о чем поговорить",
                 ].map((t) => (
                   <p key={t} className="flex gap-3">
                     <span
@@ -94,7 +101,7 @@ export function ApplyDialog({
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track("apply_click")}
-          className="mt-2 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#1a1612] px-8 text-base font-bold text-[#f3ece1] transition-colors hover:bg-black"
+          className={`mt-2 inline-flex h-12 items-center justify-center gap-2 rounded-full px-8 text-base font-bold transition-colors hover:bg-black ${product ? "bg-[#111] text-white" : "bg-[#1a1612] text-[#f3ece1]"}`}
         >
           Подать заявку <ArrowRight aria-hidden="true" className="size-4" />
         </a>
