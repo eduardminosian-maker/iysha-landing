@@ -27,15 +27,11 @@ export function ApplyDialog({
         className={`w-[calc(100%-2rem)] max-w-md rounded-2xl border-[#1a1612]/15 p-6 text-[#1a1612] sm:p-8 ${product ? "bg-[#f1f1f1]" : "bg-[#f3ece1]"}`}
       >
         <DialogTitle className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
-          {product ? "Давай знакомиться" : "Заявка – видеосообщением"}
+          Заявка – видеосообщением
         </DialogTitle>
         <DialogDescription asChild>
           <div className="space-y-3 text-[15px] leading-relaxed text-[#1a1612]/80 sm:text-base">
-            <p>
-              {product
-                ? "Запиши короткое видеосообщение и отправь в Telegram"
-                : "Заявку желательно отправлять видеосообщением в Telegram."}
-            </p>
+            <p>Заявку желательно отправлять видеосообщением в Telegram.</p>
             {variant === "access" ? (
               <div className="space-y-1">
                 <p>Расскажи в нем:</p>
@@ -55,8 +51,8 @@ export function ApplyDialog({
                 <p>Расскажи в нем:</p>
                 {[
                   "кто ты и чем занимаешься",
-                  "что тебя заинтересовало в проекте",
-                  "с какими людьми хотел(-а) бы познакомиться и о чем поговорить",
+                  "почему хочешь прийти на встречу",
+                  "каков идеальный результат встречи для тебя",
                 ].map((t) => (
                   <p key={t} className="flex gap-3">
                     <span
