@@ -14,10 +14,10 @@ const LETTERS = Array.from({ length: 30 }, (_, n) => {
   };
   return {
     k: KEYS[(n * 3 + row) % 5]!,
-    x: col * 16.5 + 1 + r(1) * 10,
-    y: row * 20 + 2 + r(2) * 12,
+    x: Math.round((col * 16.5 + 1 + r(1) * 10) * 100) / 100,
+    y: Math.round((row * 20 + 2 + r(2) * 12) * 100) / 100,
     rot: Math.round(-50 + r(3) * 100),
-    size: 2.6 + r(4) * 2.2,
+    size: Math.round((2.6 + r(4) * 2.2) * 100) / 100,
     mobile: n % 2 === 0,
   };
 });
@@ -34,7 +34,7 @@ export function ProductBackdrop() {
       <div className="absolute -bottom-[5vw] -left-[3vw] size-[10vw] rounded-full bg-[#1f6b3a] md:-bottom-[2.5vmax] md:-left-[1.5vmax] md:size-[5vmax]" />
       {LETTERS.map((l, i) => {
         const g = GLYPHS[l.k]!;
-        const h = l.size * 1.2;
+        const h = Math.round(l.size * 1.2 * 100) / 100;
         return (
           <svg
             key={i}
@@ -44,7 +44,7 @@ export function ProductBackdrop() {
               left: `${l.x}%`,
               top: `${l.y}%`,
               height: `${h}rem`,
-              width: `${(h * g.w) / g.h}rem`,
+              width: `${Math.round(((h * g.w) / g.h) * 100) / 100}rem`,
               transform: `rotate(${l.rot}deg)`,
             }}
             fill="currentColor"
@@ -110,7 +110,7 @@ export function MobileDecor() {
       <div className="absolute inset-x-0 bottom-0 top-[30rem] -z-10 overflow-hidden">
         {FLOW.map((l, i) => {
           const g = GLYPHS[l.k]!;
-          const h = l.size * 1.2;
+          const h = Math.round(l.size * 1.2 * 100) / 100;
           return (
             <svg
               key={i}
@@ -120,7 +120,7 @@ export function MobileDecor() {
                 left: `${l.x}%`,
                 top: `${l.y}rem`,
                 height: `${h}rem`,
-                width: `${(h * g.w) / g.h}rem`,
+                width: `${Math.round(((h * g.w) / g.h) * 100) / 100}rem`,
                 transform: `rotate(${l.rot}deg)`,
               }}
               fill="currentColor"

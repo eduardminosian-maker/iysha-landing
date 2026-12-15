@@ -201,3 +201,34 @@
     -webkit-font-smoothing: antialiased;
   }
 }
+
+/* Product page: flowing red–grey letters on the example phrase of the sign-in phone */
+.vivid-text {
+  background-image: linear-gradient(
+    100deg,
+    #e5262f 0%,
+    #8a8a8a 30%,
+    #8a8a8a 45%,
+    #e5262f 60%,
+    #8a8a8a 85%,
+    #e5262f 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: vivid-flow 7s linear infinite;
+}
+@keyframes vivid-flow {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 250% 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vivid-text {
+    animation: none;
+  }
+}

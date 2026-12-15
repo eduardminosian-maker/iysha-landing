@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { ApplyDialog } from "@/components/apply-dialog";
+import { LoginPhone } from "@/components/login-phone";
 import { MeetingsPhone } from "@/components/meetings-phone";
 import { MobileDecor, ProductBackdrop } from "@/components/product-backdrop";
 import { ProductPoster } from "@/components/product-poster";
@@ -113,7 +114,7 @@ function Product() {
           </section>
 
           <div className="mx-auto mb-6 w-[min(100%,24rem)] md:hidden">
-            <PeoplePhone />
+            <LoginPhone />
           </div>
 
           <div className="md:mx-auto md:max-w-md">
@@ -128,6 +129,10 @@ function Product() {
                 связывать людей по смыслам в их анкетах
               </p>
             </Section>
+
+            <div className="mx-auto my-4 w-[min(100%,24rem)] md:hidden">
+              <PeoplePhone />
+            </div>
 
             <Section title="Интересные нам сферы">
               <p>
@@ -200,13 +205,11 @@ function Product() {
           </div>
         </div>
 
-        <aside
-          aria-hidden="true"
-          className="hidden md:block md:w-[calc((100svh-7rem)*0.49)] md:max-w-[30rem]"
-        >
+        <aside className="hidden md:block md:w-[calc((100svh-7rem)*0.49)] md:max-w-[30rem]">
           <div className="flex md:h-[100svh] md:items-center">
-            <PeoplePhone />
+            <LoginPhone />
           </div>
+          <PeoplePhone />
           <MeetingsPhone className="sticky top-[3.5rem] mt-8" />
         </aside>
       </div>
