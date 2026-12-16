@@ -1,3 +1,4 @@
+import { PhoneFrame } from "@/components/phone-frame";
 import { useEffect, useState } from "react";
 
 // Same examples and the same order as on the sign-in screen of the app: personal, business, personal…
@@ -45,8 +46,9 @@ export function LoginPhone({ className = "" }: { className?: string }) {
   }, []);
 
   return (
-    <div
-      className={`w-full overflow-hidden rounded-[2.4rem] border border-[#1a1612]/25 bg-white shadow-[0_18px_44px_-24px_rgba(26,22,18,0.35)] [container-type:inline-size] ${className}`}
+    <PhoneFrame
+      className={className}
+      tilt="[transform:rotateY(-11deg)_rotateX(2deg)_rotateZ(2deg)]"
     >
       <div className="relative select-none">
         <img
@@ -68,6 +70,6 @@ export function LoginPhone({ className = "" }: { className?: string }) {
           </span>
         </div>
       </div>
-    </div>
+    </PhoneFrame>
   );
 }

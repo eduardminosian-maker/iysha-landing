@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { ApplyDialog } from "@/components/apply-dialog";
+import { PhoneFrame } from "@/components/phone-frame";
 import { LoginPhone } from "@/components/login-phone";
 import { MeetingsPhone } from "@/components/meetings-phone";
 import { MobileDecor, ProductBackdrop } from "@/components/product-backdrop";
@@ -62,7 +63,7 @@ const L =
 
 function PeoplePhone() {
   return (
-    <div className="w-full overflow-hidden rounded-[2.4rem] border border-[#1a1612]/25 bg-white shadow-[0_18px_44px_-24px_rgba(26,22,18,0.35)]">
+    <PhoneFrame tilt="[transform:rotateY(-13deg)_rotateX(3deg)_rotateZ(2.5deg)]">
       <img
         src="/product-app-people.jpg"
         alt="Экран приложения iYSHa"
@@ -70,7 +71,7 @@ function PeoplePhone() {
         height={1834}
         className="block h-auto w-full"
       />
-    </div>
+    </PhoneFrame>
   );
 }
 
