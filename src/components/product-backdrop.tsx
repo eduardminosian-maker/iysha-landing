@@ -4,6 +4,22 @@ import { GLYPHS } from "./product-glyphs";
 // the logo letters i Y S H a scattered all over, pale, so the text stays readable. Fixed, never catches clicks.
 const KEYS = ["i", "Y", "S", "H", "a"];
 
+// Letter colours, mixed in a fixed "random" order: mostly pale grey, plus pastel green, pink,
+// yellow and blue that go with the green and red circles.
+const TONES = [
+  { color: "#bdbdbd", opacity: 0.4 },
+  { color: "#5f8f6e", opacity: 0.38 },
+  { color: "#bdbdbd", opacity: 0.4 },
+  { color: "#e58f97", opacity: 0.4 },
+  { color: "#bdbdbd", opacity: 0.4 },
+  { color: "#c9a23a", opacity: 0.4 },
+  { color: "#5f8f6e", opacity: 0.38 },
+  { color: "#bdbdbd", opacity: 0.4 },
+  { color: "#e58f97", opacity: 0.4 },
+  { color: "#7fb0d2", opacity: 0.45 },
+];
+const tone = (i: number) => TONES[(i * 7 + 3) % TONES.length]!;
+
 // Fixed "random" layout (same on every render): a jittered grid of 6 columns x 5 rows.
 const LETTERS = Array.from({ length: 30 }, (_, n) => {
   const col = n % 6;
@@ -39,10 +55,12 @@ export function ProductBackdrop() {
           <svg
             key={i}
             viewBox={g.vb}
-            className={`absolute text-[#bdbdbd] opacity-40 max-md:hidden `}
+            className="absolute max-md:hidden"
             style={{
               left: `${l.x}%`,
               top: `${l.y}%`,
+              color: tone(i).color,
+              opacity: tone(i).opacity,
               height: `${h}rem`,
               width: `${Math.round(((h * g.w) / g.h) * 100) / 100}rem`,
               transform: `rotate(${l.rot}deg)`,
@@ -87,14 +105,16 @@ export function MobileDecor() {
       <div className="absolute -left-[17vw] -top-[11vw] -z-10 size-[35vw] rounded-full bg-[#111]" />
       <div className="absolute -right-[11vw] top-[13vw] -z-10 size-[19vw] rounded-full bg-[#e5262f]" />
       <div className="absolute inset-x-0 top-0 -z-10 h-[30rem] overflow-hidden">
-        {AROUND.map((l) => {
+        {AROUND.map((l, i) => {
           const g = GLYPHS[l.k]!;
           return (
             <svg
               key={l.k}
               viewBox={g.vb}
-              className="absolute text-[#bdbdbd] opacity-40"
+              className="absolute"
               style={{
+                color: tone(i + 2).color,
+                opacity: tone(i + 2).opacity,
                 left: `${l.x}%`,
                 top: `${l.y}rem`,
                 height: `${l.h}rem`,
@@ -115,8 +135,10 @@ export function MobileDecor() {
             <svg
               key={i}
               viewBox={g.vb}
-              className="absolute text-[#bdbdbd] opacity-40"
+              className="absolute"
               style={{
+                color: tone(i + 5).color,
+                opacity: tone(i + 5).opacity,
                 left: `${l.x}%`,
                 top: `${l.y}rem`,
                 height: `${h}rem`,
