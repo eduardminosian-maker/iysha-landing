@@ -12,13 +12,31 @@ const TONES = [
   { color: "#bdbdbd", opacity: 0.4 },
   { color: "#e58f97", opacity: 0.4 },
   { color: "#bdbdbd", opacity: 0.4 },
-  { color: "#c9a23a", opacity: 0.4 },
+  { color: "#f2b300", opacity: 0.6 },
   { color: "#5f8f6e", opacity: 0.38 },
   { color: "#bdbdbd", opacity: 0.4 },
   { color: "#e58f97", opacity: 0.4 },
   { color: "#7fb0d2", opacity: 0.45 },
 ];
 const tone = (i: number) => TONES[(i * 7 + 3) % TONES.length]!;
+
+// Desktop: bright letters mostly on the empty white, only a few (and paler) under the text column.
+const BRIGHT = [
+  { color: "#3f9a63", opacity: 0.5 },
+  { color: "#f2b300", opacity: 0.7 },
+  { color: "#ef8793", opacity: 0.5 },
+  { color: "#5faee3", opacity: 0.55 },
+];
+const deskTone = (i: number, x: number, c: number) => {
+  const underText = x > 16 && x < 49;
+  const bright = BRIGHT[c % BRIGHT.length]!;
+  if (underText) {
+    return i % 3 === 0
+      ? { ...bright, opacity: bright.opacity * 0.65 }
+      : { color: "#bdbdbd", opacity: 0.4 };
+  }
+  return i % 4 === 0 ? { color: "#bdbdbd", opacity: 0.4 } : bright;
+};
 
 // Fixed "random" layout (same on every render): a jittered grid of 6 columns x 5 rows.
 const LETTERS = Array.from({ length: 30 }, (_, n) => {
@@ -36,6 +54,19 @@ const LETTERS = Array.from({ length: 30 }, (_, n) => {
     size: Math.round((2.6 + r(4) * 2.2) * 100) / 100,
     mobile: n % 2 === 0,
   };
+}).concat(
+  // extra letters in the free strips right of the phone and between text and phone
+  [{ k: "Y", x: 51, y: 44, rot: -20, size: 3.2 }].map((l) => ({
+    ...l,
+    mobile: false,
+  })),
+);
+
+let counter = 0;
+const DESK_TONES = LETTERS.map((l, i) => {
+  const t = deskTone(i, l.x, counter);
+  if (t.color !== "#bdbdbd") counter += 1;
+  return t;
 });
 
 export function ProductBackdrop() {
@@ -59,8 +90,8 @@ export function ProductBackdrop() {
             style={{
               left: `${l.x}%`,
               top: `${l.y}%`,
-              color: tone(i).color,
-              opacity: tone(i).opacity,
+              color: DESK_TONES[i]!.color,
+              opacity: DESK_TONES[i]!.opacity,
               height: `${h}rem`,
               width: `${Math.round(((h * g.w) / g.h) * 100) / 100}rem`,
               transform: `rotate(${l.rot}deg)`,
