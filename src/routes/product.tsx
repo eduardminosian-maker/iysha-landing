@@ -82,20 +82,20 @@ function Product() {
       <MobileDecor />
       <div className="relative z-10 mx-auto w-full max-w-[92rem] px-6 sm:px-8 md:max-w-[62rem] md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-10 lg:gap-16">
         <div>
-          <section className="flex flex-col items-center pb-8 pt-10 text-center md:min-h-[100svh] md:justify-center md:py-0">
-            <ProductPoster className="mb-8 h-auto w-[min(70%,19rem)] md:mb-5 md:w-[min(100%,19rem,calc(28svh*1.05))]" />
+          <section className="flex flex-col items-center pb-8 pt-10 text-center md:h-[100svh] md:justify-between md:py-14">
+            <ProductPoster className="mb-8 h-auto w-[min(70%,19rem)] md:mb-0 md:w-[min(100%,21rem,calc(31svh*1.05))]" />
             <p className="text-sm font-bold uppercase tracking-[0.3em] text-[#c4572e]">
               <span className="block">Комьюнити продукта</span>
               <span className="block">Старт в Ереване</span>
             </p>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#1a1612]/75 sm:text-xl">
+            <p className="mt-6 max-w-xl text-lg md:mt-0 leading-relaxed text-[#1a1612]/75 sm:text-xl">
               Знакомства для разного: дружба, бизнес, семья, мероприятия и
               другие цели
               <span className="mt-3 block font-semibold text-[#1a1612]">
                 Собираем команду проекта
               </span>
             </p>
-            <p className="mt-5 text-base leading-snug text-[#1a1612]/75 sm:text-lg">
+            <p className="mt-5 text-base md:mt-0 leading-snug text-[#1a1612]/75 sm:text-lg">
               <span className="block">
                 Ближайшая встреча в Ереване для обсуждения продукта и
                 тимбилдинга
@@ -108,7 +108,7 @@ function Product() {
                 {meeting.date}, {meeting.time}
               </span>
             </p>
-            <div className="mt-8 md:flex md:w-full md:justify-center">
+            <div className="mt-8 md:mt-0 md:flex md:w-full md:justify-center">
               <Apply />
             </div>
           </section>
