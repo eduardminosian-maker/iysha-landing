@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { ApplyDialog } from "@/components/apply-dialog";
@@ -41,14 +42,19 @@ function Apply({ className = "" }: { className?: string }) {
 
 function Section({
   title,
+  id,
   children,
 }: {
   title: string;
+  id?: string;
   children: React.ReactNode;
 }) {
   return (
     <section className="max-w-3xl py-9 sm:py-12">
-      <h2 className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
+      <h2
+        id={id}
+        className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl"
+      >
         {title}
       </h2>
       <div className="mt-4 space-y-4 text-[17px] leading-relaxed text-[#1a1612]/80 sm:text-lg">
@@ -61,9 +67,61 @@ function Section({
 const L =
   "pointer-events-none absolute select-none font-sans text-[19cqw] font-bold leading-none text-[#cfcfcf]";
 
+/** Right column: phone 1 on the first screen; phones 2 and 3 start level with the headings
+ * «Интересные нам сферы» and «Работаем вместе» (measured, so it holds on any screen). */
+function PhoneColumn() {
+  const asideRef = useRef<HTMLElement>(null);
+  const [tops, setTops] = useState<[number, number] | null>(null);
+
+  useEffect(() => {
+    const calc = () => {
+      const aside = asideRef.current;
+      const a = document.getElementById("sec-spheres");
+      const b = document.getElementById("sec-together");
+      if (!aside || !a || !b) return;
+      const base = aside.getBoundingClientRect().top;
+      setTops([
+        Math.round(a.getBoundingClientRect().top - base),
+        Math.round(b.getBoundingClientRect().top - base),
+      ]);
+    };
+    calc();
+    const ro = new ResizeObserver(calc);
+    ro.observe(document.body);
+    window.addEventListener("resize", calc);
+    void document.fonts?.ready.then(calc);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", calc);
+    };
+  }, []);
+
+  const slot = (top: number | undefined) => ({
+    top: top ?? 0,
+    visibility: top === undefined ? ("hidden" as const) : ("visible" as const),
+  });
+
+  return (
+    <aside
+      ref={asideRef}
+      className="relative hidden md:block md:w-[calc((100svh-7rem)*0.49)] md:max-w-[30rem]"
+    >
+      <div className="flex md:h-[100svh] md:items-center">
+        <LoginPhone />
+      </div>
+      <div className="absolute inset-x-0" style={slot(tops?.[0])}>
+        <PeoplePhone />
+      </div>
+      <div className="absolute inset-x-0" style={slot(tops?.[1])}>
+        <MeetingsPhone />
+      </div>
+    </aside>
+  );
+}
+
 function PeoplePhone() {
   return (
-    <PhoneFrame tilt="[transform:rotateY(-13deg)_rotateX(3deg)_rotateZ(2.5deg)]">
+    <PhoneFrame tilt="[transform:rotateY(12deg)_rotateX(3deg)_rotateZ(-2.5deg)]">
       <img
         src="/product-app-people.jpg"
         alt="Экран приложения iYSHa"
@@ -83,8 +141,8 @@ function Product() {
       <MobileDecor />
       <div className="relative z-10 mx-auto w-full max-w-[92rem] px-6 sm:px-8 md:max-w-[62rem] md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-10 lg:gap-16">
         <div>
-          <section className="flex flex-col items-center pb-8 pt-10 text-center md:h-[100svh] md:justify-between md:py-14">
-            <ProductPoster className="mb-8 h-auto w-[min(70%,19rem)] md:mb-0 md:w-[min(100%,21rem,calc(31svh*1.05))]" />
+          <section className="flex flex-col items-center pb-8 pt-10 text-center md:h-[100svh] md:justify-between md:py-[10svh]">
+            <ProductPoster className="mb-8 h-auto w-[min(70%,19rem)] md:mb-0 md:w-[min(100%,16rem,calc(25svh*1.05))]" />
             <p className="text-sm font-bold uppercase tracking-[0.3em] text-[#c4572e]">
               <span className="block">Комьюнити продукта</span>
               <span className="block">Старт в Ереване</span>
@@ -135,31 +193,33 @@ function Product() {
               <PeoplePhone />
             </div>
 
-            <Section title="Интересные нам сферы">
-              <p>
-                Онлайн- и офлайн-сообщества, кафе и рестораны, парфюмерия,
-                косметика, клубы, свадебные агентства, цветочные магазины,
-                магазины подарков, салоны красоты, издательства, СМИ и другое
-              </p>
-              <p>
-                Если твоя сфера тоже вливается в нашу экосистему, расскажи нам о
-                ней
-              </p>
-            </Section>
+            <div className="md:flex md:min-h-[calc(100svh-2rem)] md:flex-col md:justify-between">
+              <Section id="sec-spheres" title="Интересные нам сферы">
+                <p>
+                  Онлайн- и офлайн-сообщества, кафе и рестораны, парфюмерия,
+                  косметика, клубы, свадебные агентства, цветочные магазины,
+                  магазины подарков, салоны красоты, издательства, СМИ и другое
+                </p>
+                <p>
+                  Если твоя сфера тоже вливается в нашу экосистему, расскажи нам
+                  о ней
+                </p>
+              </Section>
 
-            <Section title="Пока не для всех">
-              <p>
-                Продукт на раннем этапе. Не запускаем широко, пока не собрана
-                команда
-              </p>
-              <p>Приглашаем тех, кто хочет стать у истоков</p>
-            </Section>
+              <Section title="Пока не для всех">
+                <p>
+                  Продукт на раннем этапе. Не запускаем широко, пока не собрана
+                  команда
+                </p>
+                <p>Приглашаем тех, кто хочет стать у истоков</p>
+              </Section>
+            </div>
 
             <div className="mx-auto my-4 w-[min(100%,24rem)] md:hidden">
               <MeetingsPhone />
             </div>
 
-            <Section title="Работаем вместе">
+            <Section id="sec-together" title="Работаем вместе">
               <p>
                 Целимся на общую прибыль. Пока прибыли нет, вклад человека
                 (навыки, время, связи) оцениваем долей или другим способом, в
@@ -206,13 +266,7 @@ function Product() {
           </div>
         </div>
 
-        <aside className="hidden md:block md:w-[calc((100svh-7rem)*0.49)] md:max-w-[30rem]">
-          <div className="flex md:h-[100svh] md:items-center">
-            <LoginPhone />
-          </div>
-          <PeoplePhone />
-          <MeetingsPhone className="sticky top-[3.5rem] mt-8" />
-        </aside>
+        <PhoneColumn />
       </div>
     </main>
   );

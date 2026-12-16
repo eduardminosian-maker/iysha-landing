@@ -1,3 +1,4 @@
+import { useEffect, useMemo, useRef, useState } from "react";
 import { GLYPHS } from "./product-glyphs";
 
 // Background of the product page: white, small corner circles (as in the team-building poster) and
@@ -27,15 +28,13 @@ const BRIGHT = [
   { color: "#ef8793", opacity: 0.5 },
   { color: "#5faee3", opacity: 0.55 },
 ];
-const deskTone = (i: number, x: number, c: number) => {
-  const underText = x > 16 && x < 49;
+const deskTone = (x: number, i: number, c: number) => {
   const bright = BRIGHT[c % BRIGHT.length]!;
-  if (underText) {
-    return i % 3 === 0
-      ? { ...bright, opacity: bright.opacity * 0.65 }
-      : { color: "#bdbdbd", opacity: 0.4 };
-  }
-  return i % 4 === 0 ? { color: "#bdbdbd", opacity: 0.4 } : bright;
+  const grey = { color: "#bdbdbd", opacity: 0.4 };
+  if (x < 16) return i % 5 === 0 ? grey : bright; // left edge: mostly bright
+  if (x < 49)
+    return i % 2 === 0 ? { ...bright, opacity: bright.opacity * 0.65 } : grey; // under the text: paler
+  return i % 2 === 0 ? bright : grey; // right side: half grey
 };
 
 // Fixed "random" layout (same on every render): a jittered grid of 6 columns x 5 rows.
@@ -62,12 +61,90 @@ const LETTERS = Array.from({ length: 30 }, (_, n) => {
   })),
 );
 
-let counter = 0;
-const DESK_TONES = LETTERS.map((l, i) => {
-  const t = deskTone(i, l.x, counter);
-  if (t.color !== "#bdbdbd") counter += 1;
-  return t;
-});
+const SPEED = 0.35; // the letters scroll slower than the page
+
+type Placed = (typeof LETTERS)[number] & {
+  tile: number;
+  color: string;
+  opacity: number;
+};
+
+/** One screen of letters per tile, mirrored on every second tile so the pattern does not repeat. */
+function placeLetters(tiles: number): Placed[] {
+  const out: Placed[] = [];
+  let counter = 0;
+  for (let t = 0; t < tiles; t++) {
+    LETTERS.forEach((l, i) => {
+      const x = t % 2 === 1 ? Math.max(0, Math.min(94, 96 - l.x)) : l.x;
+      const y = l.y + (t % 2 === 1 ? 4 : 0);
+      const tn = deskTone(x, i + t * 7, counter);
+      if (tn.color !== "#bdbdbd") counter += 1;
+      out.push({ ...l, x, y, tile: t, ...tn });
+    });
+  }
+  return out;
+}
+
+function Letters() {
+  const layer = useRef<HTMLDivElement>(null);
+  const [tiles, setTiles] = useState(1);
+
+  useEffect(() => {
+    const measure = () => {
+      const vh = window.innerHeight;
+      const doc = document.documentElement.scrollHeight;
+      setTiles(Math.max(1, Math.ceil(1 + (SPEED * (doc - vh)) / vh)));
+    };
+    const move = () => {
+      if (layer.current) {
+        layer.current.style.transform = `translate3d(0, ${-window.scrollY * SPEED}px, 0)`;
+      }
+    };
+    measure();
+    move();
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
+    window.addEventListener("scroll", move, { passive: true });
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("scroll", move);
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
+  const placed = useMemo(() => placeLetters(tiles), [tiles]);
+
+  return (
+    <div
+      ref={layer}
+      className="absolute inset-x-0 top-0 will-change-transform max-md:hidden"
+    >
+      {placed.map((l, i) => {
+        const g = GLYPHS[l.k]!;
+        const h = Math.round(l.size * 1.2 * 100) / 100;
+        return (
+          <svg
+            key={i}
+            viewBox={g.vb}
+            className="absolute"
+            style={{
+              left: `${l.x}%`,
+              top: `${Math.round((l.tile * 100 + l.y) * 100) / 100}svh`,
+              color: l.color,
+              opacity: l.opacity,
+              height: `${h}rem`,
+              width: `${Math.round(((h * g.w) / g.h) * 100) / 100}rem`,
+              transform: `rotate(${l.rot}deg)`,
+            }}
+            fill="currentColor"
+            dangerouslySetInnerHTML={{ __html: g.html }}
+          />
+        );
+      })}
+    </div>
+  );
+}
 
 export function ProductBackdrop() {
   return (
@@ -79,28 +156,7 @@ export function ProductBackdrop() {
       <div className="absolute -right-[4vw] top-[13vw] size-[19vw] rounded-full bg-[#e5262f] max-md:hidden md:-right-[2vmax] md:top-[10vh] md:size-[5vmax]" />
       <div className="absolute -bottom-[34vw] -right-[22vw] size-[70vw] rounded-full bg-[#e6e6e6] md:-bottom-[9vmax] md:-right-[6vmax] md:size-[24vmax]" />
       <div className="absolute -bottom-[5vw] -left-[3vw] size-[10vw] rounded-full bg-[#1f6b3a] md:-bottom-[2.5vmax] md:-left-[1.5vmax] md:size-[5vmax]" />
-      {LETTERS.map((l, i) => {
-        const g = GLYPHS[l.k]!;
-        const h = Math.round(l.size * 1.2 * 100) / 100;
-        return (
-          <svg
-            key={i}
-            viewBox={g.vb}
-            className="absolute max-md:hidden"
-            style={{
-              left: `${l.x}%`,
-              top: `${l.y}%`,
-              color: DESK_TONES[i]!.color,
-              opacity: DESK_TONES[i]!.opacity,
-              height: `${h}rem`,
-              width: `${Math.round(((h * g.w) / g.h) * 100) / 100}rem`,
-              transform: `rotate(${l.rot}deg)`,
-            }}
-            fill="currentColor"
-            dangerouslySetInnerHTML={{ __html: g.html }}
-          />
-        );
-      })}
+      <Letters />
     </div>
   );
 }

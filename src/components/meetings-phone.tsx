@@ -11,7 +11,7 @@ export function MeetingsPhone({ className = "" }: { className?: string }) {
   return (
     <PhoneFrame
       className={className}
-      tilt="[transform:rotateY(12deg)_rotateX(2deg)_rotateZ(-2.5deg)]"
+      tilt="[transform:rotateY(-10deg)_rotateX(2deg)_rotateZ(2deg)]"
     >
       <div className="relative">
         <img
