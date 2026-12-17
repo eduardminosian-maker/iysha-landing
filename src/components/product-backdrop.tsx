@@ -125,8 +125,7 @@ function placeLetters(tiles: number): Placed[] {
         { k: "Y", x: 91, y: 43, rot: 25, size: 3.2 },
         { k: "a", x: 86, y: 90, rot: -30, size: 2.8 },
       ].forEach((e, n) => {
-        const tn = deskTone(e.x, n === 0, counter);
-        if (n === 0) counter += 1;
+        const tn = deskTone(e.x, false, counter);
         out.push({ ...e, col: 5, row: 2, mobile: false, tile: 0, ...tn });
       });
     }
