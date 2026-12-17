@@ -21,6 +21,13 @@ const TONES = [
 ];
 // Yellow is only for the smallest letters: a bigger one gets green instead.
 const YELLOWS = ["#f2b300"];
+const mobileTone = (i: number, size: number) => {
+  const t = tone(i);
+  if (t.color === "#bdbdbd") return t;
+  return size <= 2.8 && i % 2 === 0
+    ? { color: "#f2b300", opacity: 0.6 }
+    : calm(t, size, 2.8);
+};
 const calm = <T extends { color: string; opacity: number }>(
   t: T,
   size: number,
@@ -40,10 +47,12 @@ const BRIGHT = [
 ];
 // Bright / grey alternate like a chessboard over the whole screen (so left and right get the same
 // amount of colour); letters that stand under the text column are paler.
-const deskTone = (x: number, bright: boolean, c: number) => {
+const BRIGHT_NO_YELLOW = BRIGHT.filter((b) => b.color !== "#f2b300");
+const YELLOW = { color: "#f2b300", opacity: 0.6 };
+const deskTone = (x: number, bright: boolean, c: number, yellow = false) => {
   const grey = { color: "#bdbdbd", opacity: 0.4 };
   if (!bright) return grey;
-  const b = BRIGHT[c % BRIGHT.length]!;
+  const b = yellow ? YELLOW : BRIGHT_NO_YELLOW[c % BRIGHT_NO_YELLOW.length]!;
   return x > 16 && x < 49 ? { ...b, opacity: b.opacity * 0.85 } : b;
 };
 
@@ -82,12 +91,14 @@ type Placed = (typeof LETTERS)[number] & {
 };
 
 /** One screen of letters per tile, mirrored on every second tile so the pattern does not repeat. */
+const SMALL = 3.5; // letters up to this size may be yellow
 const TILE0_LEFT = new Set([2, 7, 12, 14, 19, 25]);
 const TILE0_RIGHT = new Set([5, 11, 17, 23]);
 
 function placeLetters(tiles: number): Placed[] {
   const out: Placed[] = [];
   let counter = 0;
+  let smallCount = 0;
   for (let t = 0; t < tiles; t++) {
     LETTERS.forEach((l, i) => {
       const x = t % 2 === 1 ? Math.max(0, Math.min(94, 96 - l.x)) : l.x;
@@ -102,8 +113,10 @@ function placeLetters(tiles: number): Placed[] {
         if (x < 52) bright = TILE0_LEFT.has(i);
         else if (x >= 83) bright = TILE0_RIGHT.has(i);
       }
-      const tn = calm(deskTone(x, bright, counter), l.size, 3.2);
-      if (tn.color !== "#bdbdbd") counter += 1;
+      // yellow goes only to small letters (two of every three small bright ones)
+      const small = l.size <= SMALL && bright && smallCount++ % 3 !== 2;
+      const tn = deskTone(x, bright, counter, small);
+      if (tn.color !== "#bdbdbd" && !small) counter += 1;
       out.push({ ...l, x, y, tile: t, ...tn });
     });
     if (t === 0) {
@@ -112,7 +125,7 @@ function placeLetters(tiles: number): Placed[] {
         { k: "Y", x: 91, y: 43, rot: 25, size: 3.2 },
         { k: "a", x: 86, y: 90, rot: -30, size: 2.8 },
       ].forEach((e, n) => {
-        const tn = calm(deskTone(e.x, n === 0, counter), e.size, 3.2);
+        const tn = deskTone(e.x, n === 0, counter);
         if (n === 0) counter += 1;
         out.push({ ...e, col: 5, row: 2, mobile: false, tile: 0, ...tn });
       });
@@ -236,8 +249,8 @@ export function MobileDecor() {
               viewBox={g.vb}
               className="absolute"
               style={{
-                color: calm(tone(i + 2), l.h / 1.2, 2.8).color,
-                opacity: calm(tone(i + 2), l.h / 1.2, 2.8).opacity,
+                color: mobileTone(i + 2, l.h / 1.2).color,
+                opacity: mobileTone(i + 2, l.h / 1.2).opacity,
                 left: `${l.x}%`,
                 top: `${l.y}rem`,
                 height: `${l.h}rem`,
@@ -260,8 +273,8 @@ export function MobileDecor() {
               viewBox={g.vb}
               className="absolute"
               style={{
-                color: calm(tone(i + 5), l.size, 2.8).color,
-                opacity: calm(tone(i + 5), l.size, 2.8).opacity,
+                color: mobileTone(i + 5, l.size).color,
+                opacity: mobileTone(i + 5, l.size).opacity,
                 left: `${l.x}%`,
                 top: `${l.y}rem`,
                 height: `${h}rem`,
