@@ -67,53 +67,53 @@ function Section({
 const L =
   "pointer-events-none absolute select-none font-sans text-[19cqw] font-bold leading-none text-[#cfcfcf]";
 
-/** Right column: phone 1 on the first screen; phones 2 and 3 start level with the headings
- * «Интересные нам сферы» and «Работаем вместе» (measured, so it holds on any screen). */
+/** Right column: three phones one after another. The column stays on screen and slides up slower
+ * than the text, so that the top of the first phone is seen at the start of the page and the bottom of
+ * the third phone at its very end. */
 function PhoneColumn() {
-  const asideRef = useRef<HTMLElement>(null);
-  const [tops, setTops] = useState<[number, number] | null>(null);
+  const inner = useRef<HTMLDivElement>(null);
+  const range = useRef({ shift: 0, scroll: 1 });
 
   useEffect(() => {
-    const calc = () => {
-      const aside = asideRef.current;
-      const a = document.getElementById("sec-spheres");
-      const b = document.getElementById("sec-together");
-      if (!aside || !a || !b) return;
-      const base = aside.getBoundingClientRect().top;
-      setTops([
-        Math.round(a.getBoundingClientRect().top - base),
-        Math.round(b.getBoundingClientRect().top - base),
-      ]);
+    const move = () => {
+      const el = inner.current;
+      if (!el) return;
+      const p = Math.min(1, Math.max(0, window.scrollY / range.current.scroll));
+      el.style.transform = `translate3d(0, ${-p * range.current.shift}px, 0)`;
     };
-    calc();
-    const ro = new ResizeObserver(calc);
+    const measure = () => {
+      const el = inner.current;
+      if (!el) return;
+      const vh = window.innerHeight;
+      const margin = 3.5 * 16;
+      range.current = {
+        shift: Math.max(0, el.offsetHeight - (vh - 2 * margin)),
+        scroll: Math.max(1, document.documentElement.scrollHeight - vh),
+      };
+      move();
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
     ro.observe(document.body);
-    window.addEventListener("resize", calc);
-    void document.fonts?.ready.then(calc);
+    if (inner.current) ro.observe(inner.current);
+    window.addEventListener("scroll", move, { passive: true });
+    window.addEventListener("resize", measure);
+    void document.fonts?.ready.then(measure);
     return () => {
       ro.disconnect();
-      window.removeEventListener("resize", calc);
+      window.removeEventListener("scroll", move);
+      window.removeEventListener("resize", measure);
     };
   }, []);
 
-  const slot = (top: number | undefined) => ({
-    top: top ?? 0,
-    visibility: top === undefined ? ("hidden" as const) : ("visible" as const),
-  });
-
   return (
-    <aside
-      ref={asideRef}
-      className="relative hidden md:block md:w-[calc((100svh-7rem)*0.49)] md:max-w-[30rem]"
-    >
-      <div className="flex md:h-[100svh] md:items-center">
-        <LoginPhone />
-      </div>
-      <div className="absolute inset-x-0" style={slot(tops?.[0])}>
-        <PeoplePhone />
-      </div>
-      <div className="absolute inset-x-0" style={slot(tops?.[1])}>
-        <MeetingsPhone />
+    <aside className="hidden md:block md:w-[calc((100svh-7rem)*0.49)] md:max-w-[30rem]">
+      <div className="sticky top-14 h-[calc(100svh-7rem)]">
+        <div ref={inner} className="flex flex-col gap-10 will-change-transform">
+          <LoginPhone />
+          <PeoplePhone />
+          <MeetingsPhone />
+        </div>
       </div>
     </aside>
   );
@@ -141,8 +141,8 @@ function Product() {
       <MobileDecor />
       <div className="relative z-10 mx-auto w-full max-w-[92rem] px-6 sm:px-8 md:max-w-[62rem] md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-10 lg:gap-16">
         <div>
-          <section className="flex flex-col items-center pb-8 pt-10 text-center md:h-[100svh] md:justify-between md:py-[10svh]">
-            <ProductPoster className="mb-8 h-auto w-[min(70%,19rem)] md:mb-0 md:w-[min(100%,16rem,calc(25svh*1.05))]" />
+          <section className="flex flex-col items-center pb-8 pt-10 text-center md:mx-auto md:h-[100svh] md:max-w-[23rem] md:justify-between md:py-[10svh]">
+            <ProductPoster className="mb-8 h-auto w-[min(70%,19rem)] md:mb-0 md:w-[min(100%,14rem,calc(22svh*1.05))]" />
             <p className="text-sm font-bold uppercase tracking-[0.3em] text-[#c4572e]">
               <span className="block">Комьюнити продукта</span>
               <span className="block">Старт в Ереване</span>
@@ -193,7 +193,7 @@ function Product() {
               <PeoplePhone />
             </div>
 
-            <div className="md:flex md:min-h-[calc(100svh-2rem)] md:flex-col md:justify-between">
+            <div>
               <Section id="sec-spheres" title="Интересные нам сферы">
                 <p>
                   Онлайн- и офлайн-сообщества, кафе и рестораны, парфюмерия,

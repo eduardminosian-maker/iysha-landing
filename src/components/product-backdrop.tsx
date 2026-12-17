@@ -28,13 +28,13 @@ const BRIGHT = [
   { color: "#ef8793", opacity: 0.5 },
   { color: "#5faee3", opacity: 0.55 },
 ];
-const deskTone = (x: number, i: number, c: number) => {
-  const bright = BRIGHT[c % BRIGHT.length]!;
+// Bright / grey alternate like a chessboard over the whole screen (so left and right get the same
+// amount of colour); letters that stand under the text column are paler.
+const deskTone = (x: number, bright: boolean, c: number) => {
   const grey = { color: "#bdbdbd", opacity: 0.4 };
-  if (x < 16) return i % 5 === 0 ? grey : bright; // left edge: mostly bright
-  if (x < 49)
-    return i % 2 === 0 ? { ...bright, opacity: bright.opacity * 0.65 } : grey; // under the text: paler
-  return i % 2 === 0 ? bright : grey; // right side: half grey
+  if (!bright) return grey;
+  const b = BRIGHT[c % BRIGHT.length]!;
+  return x > 16 && x < 49 ? { ...b, opacity: b.opacity * 0.65 } : b;
 };
 
 // Fixed "random" layout (same on every render): a jittered grid of 6 columns x 5 rows.
@@ -51,11 +51,13 @@ const LETTERS = Array.from({ length: 30 }, (_, n) => {
     y: Math.round((row * 20 + 2 + r(2) * 12) * 100) / 100,
     rot: Math.round(-50 + r(3) * 100),
     size: Math.round((2.6 + r(4) * 2.2) * 100) / 100,
+    col,
+    row,
     mobile: n % 2 === 0,
   };
 }).concat(
   // extra letters in the free strips right of the phone and between text and phone
-  [{ k: "Y", x: 51, y: 44, rot: -20, size: 3.2 }].map((l) => ({
+  [{ k: "Y", x: 51, y: 44, rot: -20, size: 3.2, col: 3, row: 2 }].map((l) => ({
     ...l,
     mobile: false,
   })),
@@ -77,7 +79,8 @@ function placeLetters(tiles: number): Placed[] {
     LETTERS.forEach((l, i) => {
       const x = t % 2 === 1 ? Math.max(0, Math.min(94, 96 - l.x)) : l.x;
       const y = l.y + (t % 2 === 1 ? 4 : 0);
-      const tn = deskTone(x, i + t * 7, counter);
+      const col = t % 2 === 1 ? 5 - l.col : l.col;
+      const tn = deskTone(x, (col + l.row + t) % 2 === 0, counter);
       if (tn.color !== "#bdbdbd") counter += 1;
       out.push({ ...l, x, y, tile: t, ...tn });
     });
