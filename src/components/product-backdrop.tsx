@@ -24,7 +24,7 @@ const tone = (i: number) => TONES[(i * 7 + 3) % TONES.length]!;
 // Desktop: bright letters mostly on the empty white, only a few (and paler) under the text column.
 const BRIGHT = [
   { color: "#3f9a63", opacity: 0.5 },
-  { color: "#f2b300", opacity: 0.7 },
+  { color: "#f2b300", opacity: 0.6 },
   { color: "#ef8793", opacity: 0.5 },
   { color: "#5faee3", opacity: 0.55 },
 ];
@@ -34,7 +34,7 @@ const deskTone = (x: number, bright: boolean, c: number) => {
   const grey = { color: "#bdbdbd", opacity: 0.4 };
   if (!bright) return grey;
   const b = BRIGHT[c % BRIGHT.length]!;
-  return x > 16 && x < 49 ? { ...b, opacity: b.opacity * 0.65 } : b;
+  return x > 16 && x < 49 ? { ...b, opacity: b.opacity * 0.85 } : b;
 };
 
 // Fixed "random" layout (same on every render): a jittered grid of 6 columns x 5 rows.
@@ -72,6 +72,9 @@ type Placed = (typeof LETTERS)[number] & {
 };
 
 /** One screen of letters per tile, mirrored on every second tile so the pattern does not repeat. */
+const TILE0_LEFT = new Set([2, 7, 12, 14, 19, 25]);
+const TILE0_RIGHT = new Set([5, 11, 17, 23]);
+
 function placeLetters(tiles: number): Placed[] {
   const out: Placed[] = [];
   let counter = 0;
@@ -84,10 +87,10 @@ function placeLetters(tiles: number): Placed[] {
       // a little less colour overall: every fourth bright letter turns grey
       if (bright && (i * 7 + t * 3) % 4 === 0) bright = false;
       if (t === 0) {
-        // first screen: the phone hides part of the right side, so the right edge gets all the colour
-        // and the left side a bit less
-        if (x >= 80) bright = true;
-        else if (x < 49) bright = bright && i % 3 !== 0;
+        // First screen, balanced by hand: six bright letters on the left of the phone, five on the
+        // right (the phone hides the middle), so the colour does not lean to either side.
+        if (x < 52) bright = TILE0_LEFT.has(i);
+        else if (x >= 83) bright = TILE0_RIGHT.has(i);
       }
       const tn = deskTone(x, bright, counter);
       if (tn.color !== "#bdbdbd") counter += 1;
@@ -98,8 +101,9 @@ function placeLetters(tiles: number): Placed[] {
       [
         { k: "Y", x: 91, y: 43, rot: 25, size: 3.2 },
         { k: "a", x: 86, y: 90, rot: -30, size: 2.8 },
-      ].forEach((e) => {
-        const tn = deskTone(e.x, true, counter++);
+      ].forEach((e, n) => {
+        const tn = deskTone(e.x, n === 0, counter);
+        if (n === 0) counter += 1;
         out.push({ ...e, col: 5, row: 2, mobile: false, tile: 0, ...tn });
       });
     }
