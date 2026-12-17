@@ -81,11 +81,13 @@ function placeLetters(tiles: number): Placed[] {
       const y = l.y + (t % 2 === 1 ? 4 : 0);
       const col = t % 2 === 1 ? 5 - l.col : l.col;
       let bright = (col + l.row + t) % 2 === 0;
+      // a little less colour overall: every fourth bright letter turns grey
+      if (bright && (i * 7 + t * 3) % 4 === 0) bright = false;
       if (t === 0) {
         // first screen: the phone hides part of the right side, so the right edge gets all the colour
         // and the left side a bit less
         if (x >= 80) bright = true;
-        else if (x < 49) bright = bright && i % 2 === 0;
+        else if (x < 49) bright = bright && i % 3 !== 0;
       }
       const tn = deskTone(x, bright, counter);
       if (tn.color !== "#bdbdbd") counter += 1;
