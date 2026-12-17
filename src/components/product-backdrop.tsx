@@ -184,7 +184,7 @@ function Letters() {
               opacity: l.opacity,
               height: `${h}rem`,
               width: `${Math.round(((h * g.w) / g.h) * 100) / 100}rem`,
-              transform: `rotate(${l.rot}deg)`,
+              transform: `rotate(${l.rot}deg) scale(0.667)`,
             }}
             fill="currentColor"
             dangerouslySetInnerHTML={{ __html: g.html }}
@@ -255,7 +255,7 @@ export function MobileDecor() {
                 top: `${l.y}rem`,
                 height: `${l.h}rem`,
                 width: `${(l.h * g.w) / g.h}rem`,
-                transform: `rotate(${l.rot}deg)`,
+                transform: `rotate(${l.rot}deg) scale(0.667)`,
               }}
               fill="currentColor"
               dangerouslySetInnerHTML={{ __html: g.html }}
@@ -279,7 +279,7 @@ export function MobileDecor() {
                 top: `${l.y}rem`,
                 height: `${h}rem`,
                 width: `${Math.round(((h * g.w) / g.h) * 100) / 100}rem`,
-                transform: `rotate(${l.rot}deg)`,
+                transform: `rotate(${l.rot}deg) scale(0.667)`,
               }}
               fill="currentColor"
               dangerouslySetInnerHTML={{ __html: g.html }}
