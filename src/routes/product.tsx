@@ -148,8 +148,13 @@ function Product() {
               <span className="block">Старт в Ереване</span>
             </p>
             <p className="mt-6 max-w-xl text-lg md:mt-0 leading-relaxed text-[#1a1612]/75 sm:text-xl">
-              Знакомства для разного: дружба, бизнес, семья, мероприятия и
-              другие цели
+              Знакомства для разного:
+              <span className="mt-2 block font-display text-[1.4rem] font-medium italic leading-snug text-[#1a1612] sm:text-3xl md:text-[1.4rem]">
+                дружба, бизнес, семья, мероприятия
+              </span>
+              <span className="block font-display text-[1.4rem] font-medium italic leading-snug text-[#1a1612] sm:text-3xl md:text-[1.4rem]">
+                и другие цели
+              </span>
               <span className="mt-3 block font-semibold text-[#1a1612]">
                 Собираем команду проекта
               </span>
