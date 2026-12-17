@@ -141,7 +141,7 @@ function Product() {
       <MobileDecor />
       <div className="relative z-10 mx-auto w-full max-w-[92rem] px-6 sm:px-8 md:max-w-[62rem] md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-10 lg:gap-16">
         <div>
-          <section className="flex flex-col items-center pb-8 pt-10 text-center md:mx-auto md:h-[100svh] md:max-w-[23rem] md:justify-between md:py-[10svh]">
+          <section className="flex flex-col items-center pb-8 pt-10 text-center md:mx-auto md:-translate-x-14 md:h-[100svh] md:max-w-[23rem] md:justify-between md:py-[10svh]">
             <ProductPoster className="mb-8 h-auto w-[min(70%,19rem)] md:mb-0 md:w-[min(100%,14rem,calc(22svh*1.05))]" />
             <p className="text-sm font-bold uppercase tracking-[0.3em] text-[#c4572e]">
               <span className="block">Комьюнити продукта</span>
