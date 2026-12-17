@@ -80,10 +80,27 @@ function placeLetters(tiles: number): Placed[] {
       const x = t % 2 === 1 ? Math.max(0, Math.min(94, 96 - l.x)) : l.x;
       const y = l.y + (t % 2 === 1 ? 4 : 0);
       const col = t % 2 === 1 ? 5 - l.col : l.col;
-      const tn = deskTone(x, (col + l.row + t) % 2 === 0, counter);
+      let bright = (col + l.row + t) % 2 === 0;
+      if (t === 0) {
+        // first screen: the phone hides part of the right side, so the right edge gets all the colour
+        // and the left side a bit less
+        if (x >= 80) bright = true;
+        else if (x < 49) bright = bright && i % 2 === 0;
+      }
+      const tn = deskTone(x, bright, counter);
       if (tn.color !== "#bdbdbd") counter += 1;
       out.push({ ...l, x, y, tile: t, ...tn });
     });
+    if (t === 0) {
+      // two more letters in the free strip right of the phone
+      [
+        { k: "Y", x: 91, y: 43, rot: 25, size: 3.2 },
+        { k: "a", x: 86, y: 90, rot: -30, size: 2.8 },
+      ].forEach((e) => {
+        const tn = deskTone(e.x, true, counter++);
+        out.push({ ...e, col: 5, row: 2, mobile: false, tile: 0, ...tn });
+      });
+    }
   }
   return out;
 }
