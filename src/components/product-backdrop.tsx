@@ -19,6 +19,16 @@ const TONES = [
   { color: "#e58f97", opacity: 0.4 },
   { color: "#7fb0d2", opacity: 0.45 },
 ];
+// Yellow is only for the smallest letters: a bigger one gets green instead.
+const YELLOWS = ["#f2b300"];
+const calm = <T extends { color: string; opacity: number }>(
+  t: T,
+  size: number,
+  limit: number,
+): T =>
+  YELLOWS.includes(t.color) && size > limit
+    ? { ...t, color: "#3f9a63", opacity: 0.45 }
+    : t;
 const tone = (i: number) => TONES[(i * 7 + 3) % TONES.length]!;
 
 // Desktop: bright letters mostly on the empty white, only a few (and paler) under the text column.
@@ -92,7 +102,7 @@ function placeLetters(tiles: number): Placed[] {
         if (x < 52) bright = TILE0_LEFT.has(i);
         else if (x >= 83) bright = TILE0_RIGHT.has(i);
       }
-      const tn = deskTone(x, bright, counter);
+      const tn = calm(deskTone(x, bright, counter), l.size, 3.2);
       if (tn.color !== "#bdbdbd") counter += 1;
       out.push({ ...l, x, y, tile: t, ...tn });
     });
@@ -102,7 +112,7 @@ function placeLetters(tiles: number): Placed[] {
         { k: "Y", x: 91, y: 43, rot: 25, size: 3.2 },
         { k: "a", x: 86, y: 90, rot: -30, size: 2.8 },
       ].forEach((e, n) => {
-        const tn = deskTone(e.x, n === 0, counter);
+        const tn = calm(deskTone(e.x, n === 0, counter), e.size, 3.2);
         if (n === 0) counter += 1;
         out.push({ ...e, col: 5, row: 2, mobile: false, tile: 0, ...tn });
       });
@@ -226,8 +236,8 @@ export function MobileDecor() {
               viewBox={g.vb}
               className="absolute"
               style={{
-                color: tone(i + 2).color,
-                opacity: tone(i + 2).opacity,
+                color: calm(tone(i + 2), l.h / 1.2, 2.8).color,
+                opacity: calm(tone(i + 2), l.h / 1.2, 2.8).opacity,
                 left: `${l.x}%`,
                 top: `${l.y}rem`,
                 height: `${l.h}rem`,
@@ -250,8 +260,8 @@ export function MobileDecor() {
               viewBox={g.vb}
               className="absolute"
               style={{
-                color: tone(i + 5).color,
-                opacity: tone(i + 5).opacity,
+                color: calm(tone(i + 5), l.size, 2.8).color,
+                opacity: calm(tone(i + 5), l.size, 2.8).opacity,
                 left: `${l.x}%`,
                 top: `${l.y}rem`,
                 height: `${h}rem`,
