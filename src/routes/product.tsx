@@ -34,7 +34,7 @@ function Apply({ className = "" }: { className?: string }) {
         type="button"
         className={`inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-[#111] px-8 text-base font-bold text-white transition-colors hover:bg-black ${className}`}
       >
-        Подать заявку <ArrowRight aria-hidden="true" className="size-4" />
+        Хочу на встречу <ArrowRight aria-hidden="true" className="size-4" />
       </button>
     </ApplyDialog>
   );
