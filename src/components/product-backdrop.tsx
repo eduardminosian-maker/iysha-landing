@@ -13,19 +13,19 @@ const TONES = [
   { color: "#bdbdbd", opacity: 0.4 },
   { color: "#e58f97", opacity: 0.4 },
   { color: "#bdbdbd", opacity: 0.4 },
-  { color: "#e8a000", opacity: 0.6 },
+  { color: "#d28c00", opacity: 0.6 },
   { color: "#5f8f6e", opacity: 0.38 },
   { color: "#bdbdbd", opacity: 0.4 },
   { color: "#e58f97", opacity: 0.4 },
   { color: "#7fb0d2", opacity: 0.45 },
 ];
 // Yellow is only for the smallest letters: a bigger one gets green instead.
-const YELLOWS = ["#e8a000"];
+const YELLOWS = ["#d28c00"];
 const mobileTone = (i: number, size: number) => {
   const t = tone(i);
   if (t.color === "#bdbdbd") return t;
   return size <= 2.8 && i % 2 === 0
-    ? { color: "#e8a000", opacity: 0.6 }
+    ? { color: "#d28c00", opacity: 0.6 }
     : calm(t, size, 2.8);
 };
 const calm = <T extends { color: string; opacity: number }>(
@@ -41,14 +41,14 @@ const tone = (i: number) => TONES[(i * 7 + 3) % TONES.length]!;
 // Desktop: bright letters mostly on the empty white, only a few (and paler) under the text column.
 const BRIGHT = [
   { color: "#3f9a63", opacity: 0.5 },
-  { color: "#e8a000", opacity: 0.6 },
+  { color: "#d28c00", opacity: 0.6 },
   { color: "#ef8793", opacity: 0.5 },
   { color: "#5faee3", opacity: 0.55 },
 ];
 // Bright / grey alternate like a chessboard over the whole screen (so left and right get the same
 // amount of colour); letters that stand under the text column are paler.
-const BRIGHT_NO_YELLOW = BRIGHT.filter((b) => b.color !== "#e8a000");
-const YELLOW = { color: "#e8a000", opacity: 0.6 };
+const BRIGHT_NO_YELLOW = BRIGHT.filter((b) => b.color !== "#d28c00");
+const YELLOW = { color: "#d28c00", opacity: 0.6 };
 const deskTone = (x: number, bright: boolean, c: number, yellow = false) => {
   const grey = { color: "#bdbdbd", opacity: 0.4 };
   if (!bright) return grey;
