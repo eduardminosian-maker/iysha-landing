@@ -174,7 +174,9 @@ function Product() {
                 <span className="block">
                   для обсуждения наших и ваших проектов
                 </span>
-                <span className="block">и тимбилдинга</span>
+                <span className="block text-[0.74em]">
+                  и кросс-тимбилдинга (взаимного участия в проектах)
+                </span>
               </span>
               <span
                 key={meeting.k}
