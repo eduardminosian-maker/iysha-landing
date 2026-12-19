@@ -6,7 +6,7 @@ import { PhoneFrame } from "@/components/phone-frame";
 import { LoginPhone } from "@/components/login-phone";
 import { MeetingsPhone } from "@/components/meetings-phone";
 import { MobileDecor, ProductBackdrop } from "@/components/product-backdrop";
-import { ProductPoster } from "@/components/product-poster";
+import { ProductFaces, ProductPoster } from "@/components/product-poster";
 import { useNextMeeting } from "@/lib/apply";
 
 // Draft of the product page. Closed to search engines until it is approved and becomes the home page.
@@ -138,13 +138,22 @@ function Product() {
   return (
     <main className="relative isolate min-h-[100svh] overflow-x-clip bg-white text-[#1a1612]">
       <ProductBackdrop />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed left-1/2 top-1/2 z-20 hidden w-[min(10rem,13vw)] -translate-x-1/2 -translate-y-1/2 md:block"
+      >
+        <ProductFaces className="h-auto w-full" />
+      </div>
       <MobileDecor />
       <div className="relative z-10 mx-auto w-full max-w-[92rem] px-6 sm:px-8 md:max-w-[62rem] md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-10 lg:gap-16">
         <div>
-          <section className="flex flex-col items-center pb-8 pt-10 text-center md:mx-auto md:-translate-x-14 md:h-[100svh] md:max-w-[23rem] md:justify-between md:py-[10svh]">
-            <ProductPoster className="mb-8 h-auto w-[min(70%,19rem)] md:mb-0 md:w-[min(100%,14rem,calc(22svh*1.05))]" />
+          <section className="flex flex-col items-center pb-8 pt-10 text-center md:mx-auto md:mb-14 md:mt-14 md:-translate-x-14 md:h-[calc(100svh-7rem)] md:max-w-[23rem] md:justify-between md:py-0 md:pb-0 md:pt-0">
+            <ProductPoster className="mb-8 h-auto w-[min(70%,19rem)] md:hidden" />
+            <ProductPoster
+              withFaces={false}
+              className="hidden h-auto md:block md:w-[min(100%,15rem,calc(26svh*1.65))]"
+            />
             <p className="text-sm font-bold uppercase tracking-[0.3em] text-[#c4572e]">
-              <span className="block">Комьюнити продукта</span>
               <span className="block">Старт в Ереване</span>
             </p>
             <p className="mt-6 max-w-xl text-lg md:mt-0 leading-relaxed text-[#1a1612]/75 sm:text-xl">
@@ -170,7 +179,7 @@ function Product() {
               <span
                 key={meeting.k}
                 suppressHydrationWarning
-                className="block font-semibold text-[#1a1612]"
+                className="mt-3 block font-semibold text-[#1a1612]"
               >
                 {meeting.date}, {meeting.time}
               </span>
@@ -184,7 +193,7 @@ function Product() {
             <LoginPhone />
           </div>
 
-          <div className="md:mx-auto md:max-w-md">
+          <div className="md:mx-auto md:max-w-[22rem] md:-translate-x-14">
             <Section title="Что это">
               <p>
                 iYSHa – экосистема знакомств. Приложение – одно из ее ключевых

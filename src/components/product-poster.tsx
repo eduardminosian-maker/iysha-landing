@@ -1,13 +1,19 @@
 // Poster: the two faces as a separate logo on top, then the title and the iYSHa wordmark, Not a picture: it scales cleanly.
-export function ProductPoster({ className = "" }: { className?: string }) {
+export function ProductPoster({
+  className = "",
+  withFaces = true,
+}: {
+  className?: string;
+  withFaces?: boolean;
+}) {
   return (
     <svg
-      viewBox="215 285 650 670"
+      viewBox={withFaces ? "215 285 650 670" : "215 560 650 395"}
       role="img"
       aria-label="Экосистема знакомств iYSHa"
       className={className}
     >
-      <g dangerouslySetInnerHTML={{ __html: FACES }} />
+      {withFaces && <g dangerouslySetInnerHTML={{ __html: FACES }} />}
       <text
         x="231.8"
         y="665"
@@ -29,6 +35,15 @@ export function ProductPoster({ className = "" }: { className?: string }) {
         знакомств
       </text>
       <g dangerouslySetInnerHTML={{ __html: LOGO }} />
+    </svg>
+  );
+}
+
+// Only the two faces (used as a fixed logo in the middle of the screen on desktop).
+export function ProductFaces({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="385 295 310 230" aria-hidden="true" className={className}>
+      <g dangerouslySetInnerHTML={{ __html: FACES }} />
     </svg>
   );
 }
