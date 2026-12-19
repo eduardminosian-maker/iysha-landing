@@ -160,9 +160,9 @@ function Product() {
               </span>
             </p>
             <p className="mt-5 text-base md:mt-0 leading-snug text-[#1a1612]/75 sm:text-lg">
-              <span className="block">
-                Ближайшая встреча в Ереване для обсуждения продукта и
-                тимбилдинга
+              <span className="block text-balance">
+                Ближайшая встреча в Ереване для обсуждения наших и ваших
+                проектов и тимбилдинга
               </span>
               <span
                 key={meeting.k}
