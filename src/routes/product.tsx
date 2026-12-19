@@ -170,13 +170,10 @@ function Product() {
             </p>
             <p className="mt-5 text-base md:mt-0 leading-snug whitespace-nowrap text-[clamp(0.8rem,4.3vw,1.125rem)] text-[#1a1612]/75 md:text-base">
               <span className="block">
-                <span className="block">Ближайшая встреча в Ереване</span>
-                <span className="block">
-                  для обсуждения наших и ваших проектов
-                </span>
-                <span className="block text-[0.74em]">
-                  и кросс-тимбилдинга (взаимного участия в проектах)
-                </span>
+                <span className="block">Встреча в Ереване</span>
+                <span className="block">для обсуждения возможности</span>
+                <span className="block">кросс-тимбилдинга</span>
+                <span className="block">(взаимного участия в проектах)</span>
               </span>
               <span
                 key={meeting.k}

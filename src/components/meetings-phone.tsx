@@ -24,7 +24,7 @@ export function MeetingsPhone({ className = "" }: { className?: string }) {
         <div
           key={meeting.k}
           suppressHydrationWarning
-          className="absolute left-[24.5%] top-[24%] flex h-[3%] w-[66%] items-center bg-white font-bold text-black"
+          className="absolute left-[24.5%] top-[23.8%] flex h-[3.2%] w-[70%] items-center bg-white font-bold text-black"
           style={{ fontSize: "3.9cqw" }}
         >
           {meeting.weekday.charAt(0).toUpperCase() + meeting.weekday.slice(1)},{" "}

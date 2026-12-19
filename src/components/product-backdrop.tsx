@@ -76,7 +76,7 @@ const LETTERS = Array.from({ length: 30 }, (_, n) => {
   };
 }).concat(
   // extra letters in the free strips right of the phone and between text and phone
-  [{ k: "Y", x: 51, y: 44, rot: -20, size: 3.2, col: 3, row: 2 }].map((l) => ({
+  [{ k: "Y", x: 51, y: 20, rot: -20, size: 3.2, col: 3, row: 2 }].map((l) => ({
     ...l,
     mobile: false,
   })),
