@@ -60,7 +60,7 @@ function EarlyAccess() {
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6 sm:px-10">
         <header className="flex justify-center pb-4 pt-8 md:absolute md:inset-x-0 md:top-0">
           <img
-            src="/iysha-logo-line.svg?v=1"
+            src="/iysha-logo-line.svg?v=5"
             alt="IYSHA"
             width={420}
             height={110}

@@ -147,7 +147,7 @@ function Product() {
       <MobileDecor />
       <div className="relative z-10 mx-auto w-full max-w-[92rem] px-6 sm:px-8 md:max-w-[62rem] md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-10 lg:gap-16">
         <div>
-          <section className="flex flex-col items-center pb-8 pt-10 text-center md:mx-auto md:mb-14 md:mt-14 md:[transform:translateX(-3.5rem)_perspective(1400px)_rotateY(6deg)_rotateZ(-2.2deg)] md:h-[calc(100svh-7rem)] md:max-w-[23rem] md:justify-between md:py-0 md:pb-0 md:pt-0">
+          <section className="flex flex-col items-center pb-8 pt-10 text-center md:mx-auto md:mb-14 md:mt-16 md:[transform:translateX(-3.5rem)_perspective(1400px)_rotateY(6deg)_rotateZ(-2.2deg)] md:h-[calc(100svh-10.5rem)] md:max-w-[23rem] md:justify-between md:py-0 md:pb-0 md:pt-0">
             <ProductPoster className="mb-8 h-auto w-[min(70%,19rem)] md:hidden" />
             <ProductPoster
               withFaces={false}
