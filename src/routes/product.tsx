@@ -109,7 +109,10 @@ function PhoneColumn() {
   return (
     <aside className="hidden md:block md:w-[calc((100svh-7rem)*0.49)] md:max-w-[30rem]">
       <div className="sticky top-14 h-[calc(100svh-7rem)]">
-        <div ref={inner} className="flex flex-col gap-10 will-change-transform">
+        <div
+          ref={inner}
+          className="flex flex-col gap-[20svh] will-change-transform"
+        >
           <LoginPhone />
           <PeoplePhone />
           <MeetingsPhone />
@@ -136,7 +139,7 @@ function PeoplePhone() {
 function Product() {
   const meeting = useNextMeeting();
   return (
-    <main className="relative isolate min-h-[100svh] overflow-x-clip bg-white text-[#1a1612]">
+    <main className="relative isolate min-h-[100svh] overflow-x-clip bg-[#f9f6ee] text-[#1a1612]">
       <ProductBackdrop />
       <div
         aria-hidden="true"

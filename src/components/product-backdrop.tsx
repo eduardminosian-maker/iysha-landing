@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GLYPHS } from "./product-glyphs";
 
-// Background of the product page: white, small corner circles (as in the team-building poster) and
+// Background of the product page: ivory, small corner circles (as in the team-building poster) and
 // the logo letters i Y S H a scattered all over, pale, so the text stays readable. Fixed, never catches clicks.
 const KEYS = ["i", "Y", "S", "H", "a"];
 
@@ -198,7 +198,7 @@ export function ProductBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-white"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#f9f6ee]"
     >
       <div className="absolute -left-[17vw] -top-[11vw] size-[35vw] rounded-full bg-[#111] max-md:hidden md:-left-[3vmax] md:-top-[3vmax] md:size-[9vmax]" />
       <div className="absolute -right-[4vw] top-[13vw] size-[19vw] rounded-full bg-[#e5262f] max-md:hidden md:-right-[2vmax] md:top-[10vh] md:size-[5vmax]" />
