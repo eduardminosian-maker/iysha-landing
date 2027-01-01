@@ -201,7 +201,7 @@ export function ProductBackdrop() {
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-white"
     >
       <div className="absolute -left-[17vw] -top-[11vw] size-[35vw] rounded-full bg-[#111] max-md:hidden md:-left-[3vmax] md:-top-[3vmax] md:size-[9vmax]" />
-      <div className="absolute -right-[4vw] top-[13vw] size-[19vw] rounded-full bg-[#e5262f] max-md:hidden md:-right-[2vmax] md:top-[10vh] md:size-[5vmax]" />
+      <div className="absolute -right-[4vw] top-[13vw] size-[19vw] rounded-full bg-[#e5262f] max-md:hidden md:-right-[1.7vmax] md:-top-[1.7vmax] md:size-[5vmax]" />
       <div className="absolute -bottom-[34vw] -right-[22vw] size-[70vw] rounded-full bg-[#e6e6e6] md:-bottom-[9vmax] md:-right-[6vmax] md:size-[24vmax]" />
       <div className="absolute -bottom-[5vw] -left-[3vw] size-[10vw] rounded-full bg-[#1f6b3a] md:-bottom-[2.5vmax] md:-left-[1.5vmax] md:size-[5vmax]" />
       <Letters />
@@ -214,7 +214,7 @@ export function MobileDecor() {
   return (
     <div aria-hidden="true" className="pointer-events-none md:hidden">
       <div className="absolute -left-[17vw] -top-[11vw] -z-10 size-[35vw] rounded-full bg-[#111]" />
-      <div className="absolute -right-[11vw] top-[13vw] -z-10 size-[19vw] rounded-full bg-[#e5262f]" />
+      <div className="absolute -right-[6vw] -top-[6vw] -z-10 size-[19vw] rounded-full bg-[#e5262f]" />
     </div>
   );
 }
