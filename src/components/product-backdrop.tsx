@@ -209,83 +209,12 @@ export function ProductBackdrop() {
   );
 }
 
-// Phone only: circles sit at the very top of the page and scroll away with it (so text never runs over
-// them), and the scattered letters start only below the poster.
-const FLOW = Array.from({ length: 26 }, (_, n) => {
-  const r = (m: number) => {
-    const v = Math.sin((n + 3) * 9.1337 * m) * 43758.5453;
-    return v - Math.floor(v);
-  };
-  return {
-    k: KEYS[(n * 2 + 1) % 5]!,
-    x: 4 + r(1) * 78,
-    y: n * 8 + r(2) * 3,
-    rot: Math.round(-50 + r(3) * 100),
-    size: 2.2 + r(4) * 1.6,
-  };
-});
-
-// Phone only: the five letters around the poster at the top of the page.
-const AROUND = [
-  { k: "Y", x: 6, y: 4.5, rot: 72.5, h: 3.4 },
-  { k: "i", x: 72, y: 2.2, rot: 0, h: 3.6 },
-  { k: "a", x: 87, y: 12, rot: -72.5, h: 2.6 },
-  { k: "H", x: -2, y: 15, rot: -144, h: 3.2 },
-  { k: "S", x: 80, y: 19, rot: 143.5, h: 3 },
-];
-
+// Phone only: two circles at the very top of the page (no letters on phones).
 export function MobileDecor() {
   return (
     <div aria-hidden="true" className="pointer-events-none md:hidden">
       <div className="absolute -left-[17vw] -top-[11vw] -z-10 size-[35vw] rounded-full bg-[#111]" />
       <div className="absolute -right-[11vw] top-[13vw] -z-10 size-[19vw] rounded-full bg-[#e5262f]" />
-      <div className="absolute inset-x-0 top-0 -z-10 h-[30rem] overflow-hidden">
-        {AROUND.map((l, i) => {
-          const g = GLYPHS[l.k]!;
-          return (
-            <svg
-              key={l.k}
-              viewBox={g.vb}
-              className="absolute"
-              style={{
-                color: mobileTone(i + 2, l.h / 1.2).color,
-                opacity: mobileTone(i + 2, l.h / 1.2).opacity,
-                left: `${l.x}%`,
-                top: `${l.y}rem`,
-                height: `${l.h}rem`,
-                width: `${(l.h * g.w) / g.h}rem`,
-                transform: `rotate(${l.rot}deg) scale(0.667)`,
-              }}
-              fill="currentColor"
-              dangerouslySetInnerHTML={{ __html: g.html }}
-            />
-          );
-        })}
-      </div>
-      <div className="absolute inset-x-0 bottom-0 top-[30rem] -z-10 overflow-hidden">
-        {FLOW.map((l, i) => {
-          const g = GLYPHS[l.k]!;
-          const h = Math.round(l.size * 1.2 * 100) / 100;
-          return (
-            <svg
-              key={i}
-              viewBox={g.vb}
-              className="absolute"
-              style={{
-                color: mobileTone(i + 5, l.size).color,
-                opacity: mobileTone(i + 5, l.size).opacity,
-                left: `${l.x}%`,
-                top: `${l.y}rem`,
-                height: `${h}rem`,
-                width: `${Math.round(((h * g.w) / g.h) * 100) / 100}rem`,
-                transform: `rotate(${l.rot}deg) scale(0.667)`,
-              }}
-              fill="currentColor"
-              dangerouslySetInnerHTML={{ __html: g.html }}
-            />
-          );
-        })}
-      </div>
     </div>
   );
 }
