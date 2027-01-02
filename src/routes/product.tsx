@@ -142,7 +142,7 @@ function Product() {
       <style>{"html,body{background:#d4d4d4}"}</style>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 hidden bg-cover bg-[position:0%_center] md:block"
+        className="pointer-events-none absolute inset-0 -z-10 hidden bg-[length:auto_115%] bg-[position:0%_45%] md:block"
         style={{ backgroundImage: "url(/product-bg-photo.jpg)" }}
       >
         <div className="absolute inset-x-0 top-0 h-[22svh] bg-gradient-to-b from-[#d4d4d4] to-transparent" />
@@ -150,7 +150,7 @@ function Product() {
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 bg-cover bg-[position:0%_center] md:hidden"
+        className="pointer-events-none fixed inset-0 -z-10 bg-[length:auto_118%] bg-[position:0%_40%] md:hidden"
         style={{ backgroundImage: "url(/product-bg-photo-light.jpg)" }}
       />
       <div
