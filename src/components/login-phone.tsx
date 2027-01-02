@@ -46,10 +46,7 @@ export function LoginPhone({ className = "" }: { className?: string }) {
   }, []);
 
   return (
-    <PhoneFrame
-      className={className}
-      tilt="[transform:rotateY(-11deg)_rotateX(2deg)_rotateZ(2deg)]"
-    >
+    <PhoneFrame className={className} tilt="">
       <div className="relative select-none">
         <img
           src="/product-app-login.jpg"

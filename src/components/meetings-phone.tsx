@@ -9,10 +9,7 @@ import { useNextMeeting } from "@/lib/apply";
 export function MeetingsPhone({ className = "" }: { className?: string }) {
   const meeting = useNextMeeting();
   return (
-    <PhoneFrame
-      className={className}
-      tilt="[transform:rotateY(-10deg)_rotateX(2deg)_rotateZ(2deg)]"
-    >
+    <PhoneFrame className={className} tilt="">
       <div className="relative">
         <img
           src="/product-app-meetings.jpg"

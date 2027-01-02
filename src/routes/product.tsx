@@ -5,7 +5,6 @@ import { ApplyDialog } from "@/components/apply-dialog";
 import { PhoneFrame } from "@/components/phone-frame";
 import { LoginPhone } from "@/components/login-phone";
 import { MeetingsPhone } from "@/components/meetings-phone";
-import { MobileDecor, ProductBackdrop } from "@/components/product-backdrop";
 import { ProductFaces, ProductPoster } from "@/components/product-poster";
 import { useNextMeeting } from "@/lib/apply";
 
@@ -124,7 +123,7 @@ function PhoneColumn() {
 
 function PeoplePhone() {
   return (
-    <PhoneFrame tilt="[transform:rotateY(12deg)_rotateX(3deg)_rotateZ(-2.5deg)]">
+    <PhoneFrame tilt="">
       <img
         src="/product-app-people.jpg"
         alt="Экран приложения iYSHa"
@@ -140,17 +139,25 @@ function Product() {
   const meeting = useNextMeeting();
   return (
     <main className="relative isolate min-h-[100svh] overflow-x-clip bg-white text-[#1a1612]">
-      <ProductBackdrop />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 hidden bg-cover bg-[position:20%_center] md:block"
+        style={{ backgroundImage: "url(/product-bg-photo.jpg)" }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10 bg-cover bg-[position:24%_center] md:hidden"
+        style={{ backgroundImage: "url(/product-bg-photo.jpg)" }}
+      />
       <div
         aria-hidden="true"
         className="pointer-events-none fixed left-1/2 top-1/2 z-20 hidden w-[min(10rem,13vw)] -translate-x-1/2 -translate-y-1/2 md:block"
       >
         <ProductFaces className="h-auto w-full" />
       </div>
-      <MobileDecor />
       <div className="relative z-10 mx-auto w-full max-w-[92rem] px-6 sm:px-8 md:max-w-[62rem] md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-10 lg:gap-16">
         <div>
-          <section className="flex flex-col items-center pb-8 pt-10 text-center md:mx-auto md:mb-14 md:mt-16 md:[transform:translateX(-3.5rem)_perspective(1400px)_rotateY(6deg)_rotateZ(-2.2deg)] md:h-[calc(100svh-10.5rem)] md:max-w-[23rem] md:justify-between md:py-0 md:pb-0 md:pt-0">
+          <section className="flex flex-col items-center pb-8 pt-10 text-center md:mx-auto md:mb-14 md:mt-16 md:-translate-x-14 md:h-[calc(100svh-10.5rem)] md:max-w-[23rem] md:justify-between md:py-0 md:pb-0 md:pt-0">
             <div className="mb-8 flex flex-col items-center md:hidden">
               <ProductFaces className="h-auto w-[min(33vw,9rem)]" />
               <ProductPoster
