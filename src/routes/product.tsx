@@ -138,12 +138,16 @@ function PeoplePhone() {
 function Product() {
   const meeting = useNextMeeting();
   return (
-    <main className="relative isolate min-h-[100svh] overflow-x-clip bg-white text-[#1a1612]">
+    <main className="relative isolate min-h-[100svh] overflow-x-clip bg-[#d4d4d4] text-[#1a1612]">
+      <style>{"html,body{background:#d4d4d4}"}</style>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 hidden bg-cover bg-[position:20%_center] md:block"
         style={{ backgroundImage: "url(/product-bg-photo.jpg)" }}
-      />
+      >
+        <div className="absolute inset-x-0 top-0 h-[22svh] bg-gradient-to-b from-[#d4d4d4] to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-[22svh] bg-gradient-to-t from-[#d4d4d4] to-transparent" />
+      </div>
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 -z-10 bg-cover bg-[position:24%_center] md:hidden"
