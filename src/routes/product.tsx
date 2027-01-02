@@ -159,9 +159,9 @@ function Product() {
       >
         <ProductFaces className="h-auto w-full" />
       </div>
-      <div className="relative z-10 mx-auto w-full max-w-[92rem] px-6 sm:px-8 md:max-w-[62rem] md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-10 lg:gap-16">
+      <div className="relative z-10 mx-auto w-full max-w-[92rem] px-6 sm:px-8 md:max-w-[62rem] xl:max-w-[74rem] md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-10 lg:gap-16">
         <div>
-          <section className="flex flex-col items-center pb-8 pt-10 text-center md:mx-auto md:mb-14 md:mt-16 md:-translate-x-14 md:h-[calc(100svh-10.5rem)] md:max-w-[23rem] md:justify-between md:py-0 md:pb-0 md:pt-0">
+          <section className="flex flex-col items-center pb-8 pt-10 text-center md:mx-auto md:mb-14 md:mt-16 md:-translate-x-14 xl:-translate-x-28 md:h-[calc(100svh-10.5rem)] md:max-w-[23rem] md:justify-between md:py-0 md:pb-0 md:pt-0">
             <div className="mb-8 flex flex-col items-center md:hidden">
               <ProductFaces className="h-auto w-[min(33vw,9rem)]" />
               <ProductPoster
@@ -212,7 +212,7 @@ function Product() {
             <LoginPhone />
           </div>
 
-          <div className="md:mx-auto md:max-w-[22rem] md:-translate-x-14">
+          <div className="md:mx-auto md:max-w-[22rem] md:-translate-x-14 xl:-translate-x-28">
             <Section title="Что это">
               <p>
                 iYSHa – экосистема знакомств. Приложение – одно из ее ключевых
