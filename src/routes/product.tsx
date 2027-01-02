@@ -193,7 +193,7 @@ function Product() {
                 <span className="block">Встреча в Ереване</span>
                 <span className="block">для обсуждения возможности</span>
                 <span className="block">кросс-тимбилдинга</span>
-                <span className="block">(взаимного участия в проектах)</span>
+                <span className="block">(совместного создания команд)</span>
               </span>
               <span
                 key={meeting.k}
